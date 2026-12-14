@@ -1,0 +1,146 @@
+﻿// Exercise the production bundle with the Freighter message protocol and ephemeral testnet signers.
+import { chromium, expect } from "@playwright/test";
+import { preview } from "vite";
+import { Keypair, Transaction } from "@stellar/stellar-sdk";
+import { network } from "./stellar.ts";
+import assert from "node:assert/strict";
+
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM_PATH,
+});
+const server = await preview({ preview: { host: "127.0.0.1", port: 0 } });
+try {
+  const url = server.resolvedUrls!.local[0];
+  const page = await browser.newPage();
+  page.on("pageerror", (e) => console.error(e.message));
+  const status = page.locator("#status"),
+    message = page.locator("#message");
+  const check = async (text: string) => {
+    try {
+      await expect(status).toHaveText(text, { timeout: 35000 });
+    } catch (e) {
+      console.error(await message.innerText());
+      throw e;
+    }
+  };
+  await page.goto(url);
+  await page.click("#example1");
+  await check("Claimed");
+  await expect(page.locator("#details b")).toHaveText("10 XLM");
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.click("#example2");
+  await check("Reclaimed");
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
+  console.log("Both public receipts verified on Horizon");
+  await page.click(".brand");
+  await page.click("#connect");
+  await expect(message).toContainText("Install");
+  const a = Keypair.random(),
+    b = Keypair.random();
+  let key = a,
+    wrong = true,
+    cancel = true;
+  await page.exposeFunction(
+    "testWallet",
+    (data: { transactionXdr?: string; networkPassphrase?: string }) => {
+      const reply = {
+        publicKey: key.publicKey(),
+        isConnected: true,
+        networkDetails: {
+          network: "TESTNET",
+          networkPassphrase: wrong ? "different" : network,
+        },
+      };
+      if (!data.transactionXdr) return reply;
+      if (cancel) return { apiError: { message: "Cancelled" } };
+      assert.equal(data.networkPassphrase, network);
+      const tx = new Transaction(data.transactionXdr, network);
+      assert.equal(tx.source, key.publicKey());
+      tx.sign(key);
+      return {
+        ...reply,
+        signedTransaction: tx.toXDR(),
+        signerAddress: key.publicKey(),
+      };
+    },
+  );
+  await page.evaluate(() => {
+    window.addEventListener("message", async ({ data }) => {
+      if (data?.source !== "FREIGHTER_EXTERNAL_MSG_REQUEST") return;
+      const reply = await (window as any).testWallet(data);
+      window.postMessage(
+        {
+          ...reply,
+          source: "FREIGHTER_EXTERNAL_MSG_RESPONSE",
+          messagedId: data.messageId,
+        },
+        location.origin,
+      );
+    });
+  });
+  await page.click("#connect");
+  await expect(message).toContainText("Switch Freighter");
+  wrong = false;
+  await page.click("#connect");
+  await expect(message).toContainText("Connected on Testnet");
+  for (const k of [a, b]) {
+    const result = await fetch(
+      "https://friendbot.stellar.org/?addr=" + k.publicKey(),
+      { signal: AbortSignal.timeout(60000) },
+    );
+    assert.ok(result.ok);
+  }
+  await page.fill("[name=recipient]", b.publicKey());
+  await page.click("form button");
+  await expect(message).toContainText("cancelled", { timeout: 15000 });
+  cancel = false;
+  await page.click("form button");
+  await check("Ready to claim");
+  console.log("Created", page.url());
+  await page.click("#act");
+  await expect(message).toContainText("eligible", { timeout: 15000 });
+  key = b;
+  await page.click("#act");
+  await check("Claimed");
+  await expect(page.locator("#details b")).toHaveText("10 XLM");
+  const fresh = await browser.newPage();
+  await fresh.goto(page.url());
+  await expect(fresh.locator("#status")).toHaveText("Claimed", {
+    timeout: 15000,
+  });
+  console.log(
+    "Fresh session confirmed",
+    await fresh.locator("#details a").allTextContents(),
+  );
+  key = a;
+  await page.click(".brand");
+  const expiry = Math.floor(Date.now() / 60000) * 60000 + 120000;
+  await page.fill(
+    "[name=end]",
+    await page.evaluate(
+      (ms) =>
+        new Date(ms - new Date(ms).getTimezoneOffset() * 60000)
+          .toISOString()
+          .slice(0, 16),
+      expiry,
+    ),
+  );
+  await page.click("form button");
+  await check("Ready to claim");
+  console.log("Awaiting second deadline", page.url());
+  await new Promise((resolve) =>
+    setTimeout(resolve, Math.max(0, expiry + 8000 - Date.now())),
+  );
+  await page.click("#refresh");
+  await check("Ready to reclaim");
+  await page.click("#act");
+  await check("Reclaimed");
+  console.log("Reclaimed", await page.locator("#details a").allTextContents());
+} finally {
+  await browser.close();
+  await server.close();
+}

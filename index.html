@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Orbit Stipend · Stellar Testnet</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <a href="#" class="brand"><i></i>Orbit Stipend</a>
+      <div class="network">Stellar Testnet</div>
+      <button id="connect">Connect Freighter</button>
+    </header>
+    <main>
+      <aside>
+        <p class="eyebrow">WORKSHOP TRAVEL FUND</p>
+        <h1>One stipend.<br />One deadline.</h1>
+        <p>
+          Reserve travel funds for an attendee. They can collect before the
+          deadline. You can recover unused XLM once it passes.
+        </p>
+        <svg viewBox="0 0 360 175" aria-hidden="true">
+          <g fill="none" stroke="currentColor" transform="rotate(-18 180 88)">
+            <ellipse cx="180" cy="88" rx="158" ry="51" />
+            <ellipse cx="180" cy="88" rx="130" ry="41" stroke-dasharray="3 6" />
+            <circle cx="180" cy="88" r="71" fill="#e4edff" />
+            <path d="M22 88a158 51 0 0 0 316 0" />
+            <circle cx="54" cy="119" r="11" fill="#cbff69" />
+            <circle cx="310" cy="88" r="6" fill="currentColor" />
+          </g>
+          <path
+            d="M180 49q2 37 34 39-32 2-34 39-2-37-34-39 32-2 34-39"
+            fill="currentColor"
+          />
+        </svg>
+        <p class="eyebrow">VERIFIED EXAMPLES</p>
+        <nav>
+          <a id="example1">Claimed ↗</a><a id="example2">Reclaimed ↗</a>
+        </nav>
+      </aside>
+      <section>
+        <form id="form">
+          <h2>Create stipend</h2>
+          <label
+            >Attendee address<input
+              required
+              name="recipient"
+              placeholder="G… Stellar public address"
+              autocomplete="off"
+          /></label>
+          <label
+            >Amount in XLM<input
+              required
+              name="amount"
+              inputmode="decimal"
+              value="10"
+          /></label>
+          <label
+            >Claim by · local time<input
+              required
+              name="end"
+              type="datetime-local"
+          /></label>
+          <small id="utc"></small>
+          <button class="primary">Sign & reserve XLM</button>
+          <small
+            >Use funded testnet accounts. Allow extra XLM for fees and reserve.
+            Only public addresses belong here.</small
+          >
+        </form>
+        <article hidden>
+          <a href="#">← New stipend</a>
+          <h2 id="status"></h2>
+          <div id="details"></div>
+          <button id="act" class="primary" hidden></button>
+          <div class="row">
+            <button id="copy">Copy receipt link</button
+            ><button id="refresh">Refresh</button>
+          </div>
+        </article>
+        <div id="message" role="status"></div>
+        <a id="pending" hidden target="_blank" rel="noreferrer"
+          >Check submission on Horizon ↗</a
+        >
+      </section>
+    </main>
+    <footer>
+      Test XLM only · Public ledger ·
+      <a href="https://friendbot.stellar.org/" target="_blank" rel="noreferrer"
+        >Friendbot</a
+      >
+    </footer>
+    <script type="module" src="/main.ts"></script>
+  </body>
+</html>
