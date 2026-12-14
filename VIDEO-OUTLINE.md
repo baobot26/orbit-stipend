@@ -11,3 +11,8 @@ Dự kiến dùng lời dẫn hoặc caption tiếng Anh để giám khảo theo
 | **2:05–2:35** | Mở Explorer hoặc Horizon testnet. Đối chiếu balance ID, hash và ví thực hiện. Kết ở repo và mục `How to run`. | “The repository includes both transaction trails and instructions to reproduce the flow with fresh testnet accounts.” |
 
 Nếu cắt thời gian chờ ledger, chèn caption cho biết đoạn chờ đã được rút gọn. Giữ cảnh xác nhận giao dịch và trạng thái sau khi tải lại. Khoản nhận và khoản thu hồi phải có balance ID riêng. Không quay màn hình chứa khóa ví hoặc cụm từ khôi phục. Ngay trước khi đăng, kiểm tra rằng repo và video mở được khi đăng xuất, rồi đối chiếu hash xuất hiện trong video với bảng bằng chứng nộp bài.
+
+
+## Chuẩn bị bản quay trên máy
+
+Chạy `npm run dev`, mở app và dùng hai tài khoản Freighter riêng trên Testnet. Đầu tiên tạo khoản B với hạn cách khoảng 2 phút. Sau đó tạo khoản A có hạn dài hơn để nhận trước. Khi quay đến khoản B, bấm **Refresh** sau khi ledger đóng qua hạn rồi chọn **Reclaim as organizer**. Nút **Copy receipt link** sao chép đường dẫn của máy đang chạy app. Dùng cửa sổ khác trên cùng máy để kiểm tra. Hai link **Claimed** và **Reclaimed** có sẵn dùng để đối soát lịch sử, cả hai khoản đã kết thúc. Nếu dùng giao dịch mới trong video, lưu thêm hash của chính lần quay vào bảng bằng chứng.
