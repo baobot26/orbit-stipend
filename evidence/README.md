@@ -32,7 +32,13 @@ Deadline 2026-12-14T16:03:08.000Z
 
 ## Clean checkout verification
 
-On 2026-12-14, code commit `71c0a00` passed npm ci, six offline tests, the Vite development receipt check, production build and the seven-transaction CLI run. Chromium used the production bundle and a simulated Freighter message bridge with fresh in-memory testnet keys. The browser test covered missing wallet, wrong network, cancelled signature, wrong role, a fresh session and both settlement paths. The installed extension still needs manual confirmation.
+On 2026-12-14, code commit `71c0a00` passed npm ci, six offline tests, the Vite development receipt check, production build and the seven-transaction CLI run. Chromium used the production bundle and a simulated Freighter message bridge with fresh in-memory testnet keys. The browser test covered missing wallet, wrong network, cancelled signature, wrong role, a fresh session and both settlement paths. For the subsequent extension run, see below.
 
 - [Browser claim history](https://horizon-testnet.stellar.org/claimable_balances/000000008772852cc881599bb5558bb19e118192563838b9e208f7e955d32ecc43f12932/operations)
 - [Browser recovery history](https://horizon-testnet.stellar.org/claimable_balances/000000004ffaa66cb677a795de8ddaf26727537d06c57d4856785ef2033a2cf5ac9cd4b8/operations)
+
+## Live wallet verification · 15 December 2026
+
+In a separate temporary Chromium profile, the official [Varial 5.54.0 extension](https://github.com/stellar/freighter/releases/tag/5.54.0) handled all four signature prompts. Both accounts were created in the wallet and funded via Friendbot. The organizer reserved two stipends. Orbit rejected the organizer as ineligible before expiry. The attendee collected one and the organizer recovered the other after expiry.
+
+[Verified Testnet records](varial-testnet.json) include balance IDs, deadlines, signer addresses, transaction links and ledger numbers. No wallet profile or recovery material is included.

@@ -23,7 +23,7 @@ Allow a couple of minutes. The CLI funds two fresh in-memory keypairs with Frien
 
 ### Use Freighter
 
-1. Install [Freighter](https://www.freighter.app/). Create two dedicated demo accounts, select Testnet and fund both via Friendbot at `https://friendbot.stellar.org/?addr=PUBLIC_G_ADDRESS`. Use only public addresses. Leave some XLM for reserve and fees.
+1. Install [Varial](https://varialwallet.com/) ([formerly Freighter](https://github.com/stellar/freighter/releases/tag/5.50.0)). The app labels the wallet connection **Connect Freighter**. Create two dedicated demo accounts, select Testnet and fund both via Friendbot at `https://friendbot.stellar.org/?addr=PUBLIC_G_ADDRESS`. Use only public addresses. Leave some XLM for reserve and fees.
 2. Select the organizer. Connect Freighter, paste the attendee G address, enter 10 XLM and choose a future local time. Check the UTC preview, sign and copy the receipt link. A localhost link works on the same machine. For another device, open the same app and append the copied fragment.
 3. Switch to the attendee and open that link. Reconnect and sign **Claim as attendee** before expiry. Reload in a fresh browser to verify **Claimed** and both transaction links.
 4. Create a second stipend with a short deadline. Leave it unclaimed. After the deadline, refresh once a new ledger closes. Reconnect as organizer and sign **Reclaim as organizer**. Check **Reclaimed** on the same receipt.
@@ -46,6 +46,6 @@ The app checks the network passphrase and signer, compares the signed transactio
 ## Checks and limits
 
 - `npm test` checks boundary time, input validation and archived evidence offline. `npm run build` type-checks and builds static assets into `dist/`.
-- Optional live browser test with `npx playwright install chromium` then `npm run test:browser`. Set `CHROMIUM_PATH` to reuse a local Chromium executable. This test emulates Freighter messages with temporary keys and submits real Testnet transactions. Manual verification with the installed Freighter extension remains open.
+- Optional live browser test with `npx playwright install chromium` then `npm run test:browser`. Set `CHROMIUM_PATH` to reuse a local Chromium executable. This test emulates Freighter messages with temporary keys and submits real Testnet transactions. A separate [live extension check](evidence/varial-testnet.json) on 15 December 2026 used Varial 5.54.0 (formerly Freighter) in isolated Chromium to sign both creation and settlement paths.
 - Testnet only, one stipend per receipt. No user interviews, hosted deployment or recorded video yet. The workshop use case is a hypothesis.
 - [Original pre-event planning](PLANNING.md) · [Build plan](BUILD-PLAN.md) · [Submission checklist](SUBMISSION-CHECKLIST.md) · [Video outline](VIDEO-OUTLINE.md)
