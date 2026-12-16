@@ -1,0 +1,55 @@
+{
+  "network": "Test SDF Network ; September 2015",
+  "signing": "Playwright wallet emulator with ephemeral testnet accounts",
+  "deadline": "2026-12-16T08:16:00.000Z",
+  "organizer": "GAQISZWWP2TI7XGGLOLVN2ZCW24DEB7ZINEGRIS36IMPYP47M77XKU4X",
+  "transactions": [
+    {
+      "hash": "9e58db6547ad8c62d59752d580ca46be47afd3e28d2ebc12b021689fc872ac65",
+      "ledger": 6277041,
+      "time": "2026-12-16T08:14:19Z",
+      "operations": 3,
+      "source": "GAQISZWWP2TI7XGGLOLVN2ZCW24DEB7ZINEGRIS36IMPYP47M77XKU4X",
+      "url": "https://horizon-testnet.stellar.org/transactions/9e58db6547ad8c62d59752d580ca46be47afd3e28d2ebc12b021689fc872ac65"
+    },
+    {
+      "hash": "869e184b4931687d6d50dbd825c10a3d6b5d1f71ce3dae4bd601b4072bd8d0c6",
+      "ledger": 6277044,
+      "time": "2026-12-16T08:14:34Z",
+      "operations": 1,
+      "source": "GDEUD6GJ2OMM6CGLEXG5A4J5H7J63OZOFFRFUGD3ET3V5EZKSJAQZVF3",
+      "url": "https://horizon-testnet.stellar.org/transactions/869e184b4931687d6d50dbd825c10a3d6b5d1f71ce3dae4bd601b4072bd8d0c6"
+    },
+    {
+      "hash": "df2b31467ac473721e12b7082ab498c38d6a7ff606161f9a3affe2eaccc21daa",
+      "ledger": 6277065,
+      "time": "2026-12-16T08:16:19Z",
+      "operations": 2,
+      "source": "GAQISZWWP2TI7XGGLOLVN2ZCW24DEB7ZINEGRIS36IMPYP47M77XKU4X",
+      "url": "https://horizon-testnet.stellar.org/transactions/df2b31467ac473721e12b7082ab498c38d6a7ff606161f9a3affe2eaccc21daa"
+    }
+  ],
+  "receipts": [
+    {
+      "id": "0000000030cc86d4046528af388a1bafac1377c2d7742753f5452c340a9d8a99ca6bb842",
+      "recipient": "GDEUD6GJ2OMM6CGLEXG5A4J5H7J63OZOFFRFUGD3ET3V5EZKSJAQZVF3",
+      "xlm": "1.0000000",
+      "status": "Claimed",
+      "settlement": "869e184b4931687d6d50dbd825c10a3d6b5d1f71ce3dae4bd601b4072bd8d0c6"
+    },
+    {
+      "id": "000000005930485f6bc1dfe412809a3b465bba19476ecdd24d50feab5a94b07f94bd89f6",
+      "recipient": "GBCROBKH6CDA7VTQMGKRUNR6UOD7ED5KBHESEBYCWR57HOWQDS26DBXJ",
+      "xlm": "2.0000000",
+      "status": "Reclaimed",
+      "settlement": "df2b31467ac473721e12b7082ab498c38d6a7ff606161f9a3affe2eaccc21daa"
+    },
+    {
+      "id": "00000000862a00bfdacc9ce70010fbc7dd7ff9a6bcda818deaa49ada4795f968226aa14a",
+      "recipient": "GA6CYQDN4PUHVP5TBQSLHNOWOOPHKFWPTZJDIGTWSRY57KZPEUG3L5CY",
+      "xlm": "3.0000000",
+      "status": "Reclaimed",
+      "settlement": "df2b31467ac473721e12b7082ab498c38d6a7ff606161f9a3affe2eaccc21daa"
+    }
+  ]
+}

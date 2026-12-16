@@ -2,7 +2,7 @@
 
 [![Test and publish](https://github.com/baobot26/orbit-stipend/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/baobot26/orbit-stipend/actions/workflows/pages.yml)
 
-[**Open app**](https://baobot26.github.io/orbit-stipend/) · [Watch the 2:48 demo](https://baobot26.github.io/orbit-stipend/demo.html) · [Dashboard](https://baobot26.github.io/orbit-stipend/#dashboard) · [CSV batch](https://baobot26.github.io/orbit-stipend/#batch/c5f2db410ed692575606155df888ebc61e4112267768669711fa85fecd5a07b0) · [MIT](LICENSE)
+[**Open app**](https://baobot26.github.io/orbit-stipend/) · [Watch the 2:24 demo](https://baobot26.github.io/orbit-stipend/demo.html) · [Dashboard](https://baobot26.github.io/orbit-stipend/#dashboard) · [CSV batch](https://baobot26.github.io/orbit-stipend/#batch/c5f2db410ed692575606155df888ebc61e4112267768669711fa85fecd5a07b0) · [MIT](LICENSE)
 
 Reserve workshop travel grants in a single Stellar Testnet transaction. Each attendee gets an individual receipt and a deadline. Organizers can recover unclaimed XLM and export settlement records.
 
@@ -10,7 +10,7 @@ Reserve workshop travel grants in a single Stellar Testnet transaction. Each att
 
 ## Verify in under a minute
 
-In a separate [6 XLM Testnet campaign](https://baobot26.github.io/orbit-stipend/#batch/38d29318228ead0a27cefc2a869491b4996c621e780e433a674b43487c24b397), one attendee claimed 1 XLM. The organizer recovered 2 and 3 XLM in [one transaction](https://horizon-testnet.stellar.org/transactions/083a60f5b1c77f01d0541e7ba1122c1b68a6a9100f531e9db8f0a1decace0dd6). The two recovered rows share a settlement hash. This test used temporary keys with a Playwright wallet emulator. [Inspect the records](evidence/campaign-testnet.json).
+[Open the campaign in the video](https://baobot26.github.io/orbit-stipend/#batch/9e58db6547ad8c62d59752d580ca46be47afd3e28d2ebc12b021689fc872ac65). Three attendees received reservations of 1, 2 and 3 XLM. One claimed 1 XLM. Both remaining rows link to [one recovery transaction](https://horizon-testnet.stellar.org/transactions/df2b31467ac473721e12b7082ab498c38d6a7ff606161f9a3affe2eaccc21daa). Check the [public records](evidence/film-testnet.json).
 
 For the original video examples, follow these steps.
 
@@ -22,7 +22,7 @@ For the original video examples, follow these steps.
 
 [Download MP4](Orbit-Stipend.mp4) · [English captions](Orbit-Stipend.en.srt) · [Single stipends](evidence/video-testnet.json) · [CSV batch](evidence/batch-testnet.json)
 
-The video combines screenshots from the app and Varial 5.54.0 on 16 December 2026. Captions are embedded. Ledger waits are shortened. The home page links to the first two balances. The CSV screen links to the second organizer’s batch. Compare the signer and deadline against the transaction times.
+The 2:24 walkthrough uses screenshots from a live Stellar Testnet run with temporary accounts and a Playwright wallet emulator. It includes a deliberately dropped response, shortened ledger waits, synthetic English narration and embedded captions. The separate 20 and 17.5 XLM examples used Varial.
 
 ## How to run
 
@@ -39,7 +39,7 @@ Open the local URL printed by Vite (usually http://localhost:5173). Choose **Cla
 
 ### Create stipends from CSV
 
-1. Select **Import CSV** on the home page or dashboard. **View demo batch** opens the two testnet receipts from the video without a wallet.
+1. Select **Import CSV** on the home page or dashboard. **View demo batch** opens the separate 17.5 XLM example.
 2. Download [the sample CSV](public/stipends.csv) or paste UTF-8 text with the header `attendee,xlm`. Replace the two sample addresses with public keys of funded Testnet accounts you can use for the demo. Never paste secret keys. The two sample wallets were created for testing and may no longer be accessible.
 3. Enter one shared deadline in local time. Review the UTC conversion, every recipient and the total before signing. Use one unique G address per row and a positive decimal amount with up to seven decimal places. Files must be at most 64 KiB. A batch accepts 1–50 rows. Plain and individually quoted fields are supported. Use a period for decimals and a comma between fields.
 4. Connect Varial on Testnet. Orbit checks recipient accounts before requesting a signature. Keep additional XLM available for fees and reserves. Every row becomes a separate Claimable Balance operation in one atomic transaction. A failed operation prevents all reservations in that transaction. Network fees may still apply.
@@ -49,7 +49,7 @@ CSV parsing happens locally. Public keys are sent to Horizon to check accounts. 
 
 ### Manage a workshop fund
 
-Open **Dashboard**. Without a connected wallet the dashboard shows the video organizer. Look for **20 XLM** reserved across two receipts, **10 claimed** and **10 reclaimed**. Use **My wallet** to check your own account or paste another organizer's public G address and select **Load fund**. Share the dashboard URL to give someone a read-only view. Anyone with the address can view this public history.
+Open **Dashboard**. Without a connected wallet the dashboard shows the original dashboard organizer. Look for **20 XLM** reserved across two receipts, **10 claimed** and **10 reclaimed**. Use **My wallet** to check your own account or paste another organizer's public G address and select **Load fund**. Share the dashboard URL to give someone a read-only view. Anyone with the address can view this public history.
 
 - Select any total to filter. **Total reserved** is cumulative and includes settled stipends. **Awaiting claim** plus **Recoverable** is the outstanding amount. Totals exclude network fees and reserves.
 - After the deadline, refresh, select **Recoverable**, and open a row. Check the receipt and sign as the organizer to reclaim it. For multiple recoveries, follow **Open campaign report** and select expired rows from that transaction. Return via **Dashboard** to recheck the fund.

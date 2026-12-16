@@ -2,7 +2,7 @@
 
 Mốc nộp nội bộ là **22/12/2026 20:00 UTC+7**. Hạn chính thức hiện là **30/12/2026 03:00 UTC+7**. Dùng countdown trên DoraHacks để kiểm tra thay đổi. [Trang sự kiện](https://dorahacks.io/hackathon/stellar-hacks-full-orbit) · [Thể lệ chính thức](https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules)
 
-[Nội dung BUIDL tiếng Anh](SUBMISSION.md) · [Lô CSV](evidence/batch-testnet.json) · [Bốn giao dịch đơn trong video](evidence/video-testnet.json) · [Phụ đề](Orbit-Stipend.en.srt)
+[Nội dung BUIDL tiếng Anh](SUBMISSION.md) · [Lô CSV](evidence/batch-testnet.json) · [Ba giao dịch trong video](evidence/film-testnet.json) · [Phụ đề](Orbit-Stipend.en.srt)
 
 ## Điều kiện nộp bài
 
@@ -33,12 +33,12 @@ Nguồn yêu cầu nộp bài và cách BTC kiểm tra. [Chi tiết sự kiện]
 | Commit mã đã kiểm tra | [8bdd898](https://github.com/baobot26/orbit-stipend/commit/8bdd898e8ccddcf7c40cb6950017f0c263fc2a8d) · [Deploy thành công](https://github.com/baobot26/orbit-stipend/actions/runs/49745858023) ngày 16/12. Ghi SHA cuối khi nộp. |
 | Link `How to run` | [README](README.md#how-to-run) |
 | Demo web nếu có | [GitHub Pages](https://baobot26.github.io/orbit-stipend/) |
-| Video demo | [Xem video 2:48](https://baobot26.github.io/orbit-stipend/demo.html) |
+| Video demo | [Xem video 2:24](https://baobot26.github.io/orbit-stipend/demo.html) |
 | BUIDL trên DoraHacks | [Orbit Stipend #54925](https://dorahacks.io/build/54925) · Đang chờ xét duyệt |
 
-Ưu tiên [lô CSV trong video từ 02:13](https://baobot26.github.io/orbit-stipend/#batch/c5f2db410ed692575606155df888ebc61e4112267768669711fa85fecd5a07b0). Một giao dịch tạo 17,5 XLM, người nhận lấy 10 XLM và chủ quỹ thu hồi 7,5 XLM. [Dashboard mặc định](https://baobot26.github.io/orbit-stipend/#dashboard) dùng ví khác với hai khoản riêng tổng 20 XLM. Đã đối chiếu cả ba giao dịch của lô CSV với Horizon ngày 16/12/2026.
+[Lô trong video](https://baobot26.github.io/orbit-stipend/#batch/9e58db6547ad8c62d59752d580ca46be47afd3e28d2ebc12b021689fc872ac65) gồm 6 XLM, đã nhận 1 XLM và thu hồi 5 XLM trong một giao dịch.
 
-Bảng dưới đây ghi lần thử CLI ngày 14/12. Khi nộp video, dùng các hash ngày 16/12 trong [bằng chứng video](evidence/video-testnet.json). Bằng chứng chi tiết cần có mạng `Stellar Testnet`, số XLM, địa chỉ ví công khai, hạn UTC, thời điểm đóng ledger của từng giao dịch, và số ledger. Kiểm tra hash qua `https://horizon-testnet.stellar.org/transactions/<hash>` hoặc explorer testnet.
+Bảng dưới đây ghi lần thử CLI ngày 14/12. Khi nộp video, dùng các hash ngày 16/12 trong [bằng chứng video](evidence/film-testnet.json). Bằng chứng chi tiết cần có mạng `Stellar Testnet`, số XLM, địa chỉ ví công khai, hạn UTC, thời điểm đóng ledger của từng giao dịch, và số ledger. Kiểm tra hash qua `https://horizon-testnet.stellar.org/transactions/<hash>` hoặc explorer testnet.
 
 | Trường hợp | Balance ID | Hash tạo | Hash kết thúc |
 |---|---|---|---|
