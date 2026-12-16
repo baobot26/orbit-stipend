@@ -1,4 +1,4 @@
-﻿import { address, sign, hex } from "./wallet.ts";
+import { address, sign, hex } from "./wallet.ts";
 import {
   build,
   claim,
@@ -21,22 +21,33 @@ const deadline = () => Date.parse(input("end").value) / 1000;
 const utc = (t: number) =>
   new Date(t * 1000).toISOString().replace("T", " ").replace(".000Z", " UTC");
 const id = () => location.hash.slice(1);
-const date = new Date(Date.now() + 3600000);
-input("end").value = new Date(+date - date.getTimezoneOffset() * 60000)
-  .toISOString()
-  .slice(0, 16);
-function update() {
-  el("utc").textContent = Number.isFinite(deadline()) ? utc(deadline()) : "";
+const presets = document.querySelectorAll<HTMLButtonElement>("[data-min]");
+function update(selected?: HTMLButtonElement) {
+  for (const btn of presets)
+    btn.setAttribute("aria-pressed", String(btn === selected));
+  el("utc").textContent = Number.isFinite(deadline())
+    ? utc(deadline())
+    : "Choose a valid local date.";
 }
-input("end").oninput = update;
-update();
+function choose(btn: HTMLButtonElement) {
+  const date = new Date(
+    Math.ceil(Date.now() / 60000) * 60000 + Number(btn.dataset.min) * 60000,
+  );
+  input("end").value = new Date(+date - date.getTimezoneOffset() * 60000)
+    .toISOString()
+    .slice(0, 16);
+  update(btn);
+}
+for (const btn of presets) btn.onclick = () => choose(btn);
+input("end").oninput = () => update();
+choose(presets[1]);
 el("example1").setAttribute(
   "href",
-  "#0000000079759bbc9590fc54bcccb8cdf4f59d3027c99959e477e600ca726ac4a1531a37",
+  "#000000000b3c1e5780941a41a3a8f0e88bca8c51c9ddf341fe86791f196c3da2731ff0f2",
 );
 el("example2").setAttribute(
   "href",
-  "#0000000026f94715df4fe1bda538dd8a3f7c886e39b2898cd91e5e996a4917253e2f2216",
+  "#000000000317ec27cccce279e96cc93df0fde5ffd965dbcf91d489857087186ee6a9d4a0",
 );
 
 let busy = false,
@@ -76,6 +87,12 @@ el("connect").onclick = () =>
   });
 async function render() {
   const balance = id();
+  for (const a of document.querySelectorAll<HTMLAnchorElement>("nav a")) {
+    if (balance && a.hash === location.hash)
+      a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  }
+  el("copy").hidden = true;
   form.hidden = !!balance;
   article.hidden = !balance;
   message.textContent = "";
@@ -96,6 +113,21 @@ async function render() {
   amount.textContent =
     r.amount.replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, "") + " XLM";
   details.append(amount);
+  el("copy").hidden = false;
+  const description = document.createElement("p");
+  description.textContent = r.finish
+    ? r.finish.source_account === r.owner
+      ? "Unused funds returned to the organizer."
+      : "The attendee collected the stipend before the deadline."
+    : r.signer === r.owner
+      ? "The deadline passed. The organizer can now sign to recover these funds."
+      : "Only the attendee can collect before the deadline.";
+  details.append(description);
+  const proof = document.createElement("details");
+  const summary = document.createElement("summary");
+  summary.textContent = "Full addresses & transaction hashes";
+  proof.append(summary);
+  const short = (value: string) => value.slice(0, 6) + "…" + value.slice(-6);
   function field(label: string, value: string, url?: string) {
     const title = document.createElement("strong");
     title.textContent = label;
@@ -106,7 +138,14 @@ async function render() {
       item.target = "_blank";
       item.rel = "noreferrer";
     }
-    details.append(title, item);
+    const line = document.createElement("div");
+    const compact = item.cloneNode(false) as HTMLElement;
+    compact.textContent =
+      value.length > 40 ? short(value) + (url ? " ↗" : "") : value;
+    compact.title = value;
+    line.append(title, compact);
+    details.append(line);
+    if (value.length > 40) proof.append(title.cloneNode(true), item);
   }
   field("Claim deadline", utc(r.end));
   field("Attendee", r.recipient);
@@ -119,10 +158,16 @@ async function render() {
   for (const op of [r.create, r.finish])
     if (op)
       field(
-        (op === r.create ? "Reserved" : r.status) + " · " + op.created_at,
+        (op === r.create ? "Reserved" : r.status) +
+          " · " +
+          op.created_at.slice(5, 10) +
+          " " +
+          op.created_at.slice(11, 19) +
+          " UTC",
         op.transaction_hash,
         "/transactions/" + op.transaction_hash,
       );
+  details.append(proof);
   if (r.signer) {
     el("act").hidden = false;
     el("act").textContent =
@@ -130,7 +175,7 @@ async function render() {
   }
 }
 async function send(tx: Awaited<ReturnType<typeof build>>, balance: string) {
-  message.textContent = "Review the transaction in Freighter.";
+  message.textContent = "Review the transaction in Varial (Freighter).";
   const signed = await sign(tx);
   const hash = hex(tx);
   pending.href = horizon + "/transactions/" + hash;
@@ -192,7 +237,9 @@ el("act").onclick = () =>
 el("copy").onclick = () =>
   run(async () => {
     await navigator.clipboard.writeText(location.href);
-    message.textContent = "Copied. Localhost links work on this device only.";
+    message.textContent = ["localhost", "127.0.0.1"].includes(location.hostname)
+      ? "Copied. Open this local link on the same device."
+      : "Receipt link copied.";
   });
 el("refresh").onclick = () => run(render);
 window.onhashchange = () => run(render);

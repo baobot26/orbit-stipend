@@ -2,6 +2,12 @@
 
 A workshop organizer can reserve **10 testnet XLM** for an attendee's travel and recover unused funds after a deadline. Both parties use one public receipt. Anyone can verify who collected the money without connecting a wallet.
 
+## Watch and verify
+
+[Watch the 2:06 demo](Orbit-Stipend.mp4) · [English captions](Orbit-Stipend.en.srt) · [Transaction evidence](evidence/video-testnet.json)
+
+The video combines screenshots from the app and Varial 5.54.0 on 16 December 2026. Captions are embedded. Ledger waits are shortened. The two sample links in the app open the balances shown in the video. Compare the signer and deadline against the transaction times.
+
 ## How to run
 
 Tested on Windows PowerShell with Node.js 22.23.4 and npm 10.9.9. From a clean checkout, in the directory containing package-lock.json, run
@@ -28,7 +34,7 @@ Allow a couple of minutes. The CLI funds two fresh in-memory keypairs with Frien
 3. Switch to the attendee and open that link. Reconnect and sign **Claim as attendee** before expiry. Reload in a fresh browser to verify **Claimed** and both transaction links.
 4. Create a second stipend with a short deadline. Leave it unclaimed. After the deadline, refresh once a new ledger closes. Reconnect as organizer and sign **Reclaim as organizer**. Check **Reclaimed** on the same receipt.
 
-## Evidence from 14 December 2026
+## Earlier CLI evidence from 14 December 2026
 
 Both stipends used 10 XLM on Stellar Testnet. Open [the evidence index](evidence/README.md) for balance IDs, ledger times, transaction hashes and rejection codes. The UI reads live history. The archived JSON is for independent inspection and offline tests.
 
@@ -47,5 +53,5 @@ The app checks the network passphrase and signer, compares the signed transactio
 
 - `npm test` checks boundary time, input validation and archived evidence offline. `npm run build` type-checks and builds static assets into `dist/`.
 - Optional live browser test with `npx playwright install chromium` then `npm run test:browser`. Set `CHROMIUM_PATH` to reuse a local Chromium executable. This test emulates Freighter messages with temporary keys and submits real Testnet transactions. A separate [live extension check](evidence/varial-testnet.json) on 15 December 2026 used Varial 5.54.0 (formerly Freighter) in isolated Chromium to sign both creation and settlement paths.
-- Testnet only, one stipend per receipt. No user interviews, hosted deployment or recorded video yet. The workshop use case is a hypothesis.
+- Testnet only, one stipend per receipt. No user interviews or hosted deployment yet. The workshop use case is a hypothesis.
 - [Original pre-event planning](PLANNING.md) · [Build plan](BUILD-PLAN.md) · [Submission checklist](SUBMISSION-CHECKLIST.md) · [Video outline](VIDEO-OUTLINE.md)

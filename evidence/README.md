@@ -42,3 +42,7 @@ On 2026-12-14, code commit `71c0a00` passed npm ci, six offline tests, the Vite 
 In a separate temporary Chromium profile, the official [Varial 5.54.0 extension](https://github.com/stellar/freighter/releases/tag/5.54.0) handled all four signature prompts. Both accounts were created in the wallet and funded via Friendbot. The organizer reserved two stipends. Orbit rejected the organizer as ineligible before expiry. The attendee collected one and the organizer recovered the other after expiry.
 
 [Verified Testnet records](varial-testnet.json) include balance IDs, deadlines, signer addresses, transaction links and ledger numbers. No wallet profile or recovery material is included.
+
+## Video run · 16 December 2026
+
+[Four transactions from the film](video-testnet.json) were signed by two fresh Varial addresses on Testnet. The first stipend expired at 06:31:00 UTC and was reclaimed at 06:31:19. The second was claimed at 06:29:49 before its 07:30 deadline. The app's sample links point to these two balances.

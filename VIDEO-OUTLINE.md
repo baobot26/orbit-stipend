@@ -1,4 +1,19 @@
-# Dàn ý video demo 2 phút 35 giây
+# Demo dự thi · 2 phút 06 giây
+
+[Bản dựng MP4](Orbit-Stipend.mp4) · [Phụ đề tiếng Anh](Orbit-Stipend.en.srt) · [Giao dịch video](evidence/video-testnet.json)
+
+Bản ngày 16/12 ghép 18 ảnh chụp giao diện và cửa sổ Varial thật, mỗi cảnh 7 giây, không có âm thanh. Phụ đề đã nằm trong hình. Chỉ cần file SRT nếu muốn nhập lời dẫn vào công cụ dựng.
+
+| Mốc | Nội dung |
+|---|---|
+| 0:00–0:14 | Nêu bài toán và kết nối ví giữ quỹ |
+| 0:14–0:28 | Tạo khoản đầu với hạn 06:31 UTC |
+| 0:28–0:56 | Tạo khoản thứ hai, xem điều kiện và gửi giao dịch |
+| 0:56–1:31 | Đổi tài khoản, nhận trước hạn, mở bằng chứng |
+| 1:31–1:59 | Quay lại khoản đầu, ký thu hồi sau hạn |
+| 1:59–2:06 | Hướng dẫn tái hiện từ repo |
+
+## Kịch bản dự phòng nếu quay lại liên tục
 
 Dự kiến dùng lời dẫn hoặc caption tiếng Anh để giám khảo theo dõi. Chuẩn bị hai ví Freighter testnet đã có XLM, link tra cứu của khoản sẽ hết hạn và các tab tra giao dịch. Dùng địa chỉ ví demo và dữ liệu giả lập cho bối cảnh workshop, với giao dịch thật trên Stellar testnet.
 

@@ -1,4 +1,4 @@
-﻿// Exercise the production bundle with the Freighter message protocol and ephemeral testnet signers.
+// Exercise the production bundle with the Freighter message protocol and ephemeral testnet signers.
 import { chromium, expect } from "@playwright/test";
 import { preview } from "vite";
 import { Keypair, Transaction } from "@stellar/stellar-sdk";
@@ -24,9 +24,17 @@ try {
     }
   };
   await page.goto(url);
+  await page.click('[data-min="3"]');
+  await expect(page.locator('[data-min="3"]')).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await page.click('[data-min="60"]');
   await page.click("#example1");
   await check("Claimed");
   await expect(page.locator("#details b")).toHaveText("10 XLM");
+  await page.click("summary");
+  await expect(page.locator("#details details a")).toHaveCount(3);
   await page.setViewportSize({ width: 375, height: 812 });
   await page.click("#example2");
   await check("Reclaimed");
@@ -95,10 +103,10 @@ try {
     assert.ok(result.ok);
   }
   await page.fill("[name=recipient]", b.publicKey());
-  await page.click("form button");
+  await page.click("form .primary");
   await expect(message).toContainText("cancelled", { timeout: 15000 });
   cancel = false;
-  await page.click("form button");
+  await page.click("form .primary");
   await check("Ready to claim");
   console.log("Created", page.url());
   await page.click("#act");
@@ -114,7 +122,7 @@ try {
   });
   console.log(
     "Fresh session confirmed",
-    await fresh.locator("#details a").allTextContents(),
+    await fresh.locator("#details details a").allTextContents(),
   );
   key = a;
   await page.click(".brand");
@@ -129,7 +137,7 @@ try {
       expiry,
     ),
   );
-  await page.click("form button");
+  await page.click("form .primary");
   await check("Ready to claim");
   console.log("Awaiting second deadline", page.url());
   await new Promise((resolve) =>
@@ -139,7 +147,10 @@ try {
   await check("Ready to reclaim");
   await page.click("#act");
   await check("Reclaimed");
-  console.log("Reclaimed", await page.locator("#details a").allTextContents());
+  console.log(
+    "Reclaimed",
+    await page.locator("#details details a").allTextContents(),
+  );
 } finally {
   await browser.close();
   await server.close();

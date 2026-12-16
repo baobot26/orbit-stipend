@@ -2,6 +2,8 @@
 
 Mốc nộp nội bộ là **22/12/2026 20:00 UTC+7**. Hạn chính thức hiện là **30/12/2026 03:00 UTC+7**. Dùng countdown trên DoraHacks để kiểm tra thay đổi. [Trang sự kiện](https://dorahacks.io/hackathon/stellar-hacks-full-orbit) · [Thể lệ chính thức](https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules)
 
+[Nội dung BUIDL tiếng Anh](SUBMISSION.md) · [Bốn giao dịch trong video](evidence/video-testnet.json) · [Phụ đề](Orbit-Stipend.en.srt)
+
 ## Điều kiện nộp bài
 
 - [ ] Đăng ký solo trên DoraHacks và rà điều kiện tham gia tại mục 3 của thể lệ. Mở form Submit Build cho đúng sự kiện.
@@ -29,10 +31,10 @@ Nguồn yêu cầu nộp bài và cách BTC kiểm tra. [Chi tiết sự kiện]
 | Commit mã đã kiểm tra | `71c0a00cb00924f2a23d728b2b93009a6eb04fab` (clone cục bộ) |
 | Link `How to run` | [README](README.md#how-to-run) |
 | Demo web nếu có | Chờ triển khai |
-| Video demo | Chờ quay |
+| Video demo | [MP4 2:06](Orbit-Stipend.mp4) · Chờ đăng và thử quyền xem |
 | BUIDL trên DoraHacks | Chờ nộp |
 
-Bằng chứng chi tiết cần có mạng `Stellar Testnet`, số XLM, địa chỉ ví công khai, hạn UTC, thời điểm đóng ledger của từng giao dịch, và số ledger. Kiểm tra hash qua `https://horizon-testnet.stellar.org/transactions/<hash>` hoặc explorer testnet.
+Bảng dưới đây ghi lần thử CLI ngày 14/12. Khi nộp video, dùng các hash ngày 16/12 trong [bằng chứng video](evidence/video-testnet.json). Bằng chứng chi tiết cần có mạng `Stellar Testnet`, số XLM, địa chỉ ví công khai, hạn UTC, thời điểm đóng ledger của từng giao dịch, và số ledger. Kiểm tra hash qua `https://horizon-testnet.stellar.org/transactions/<hash>` hoặc explorer testnet.
 
 | Trường hợp | Balance ID | Hash tạo | Hash kết thúc |
 |---|---|---|---|

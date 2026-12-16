@@ -1,0 +1,58 @@
+{
+  "wallet": "Varial 5.54.0",
+  "network": "Stellar Testnet",
+  "cases": [
+    {
+      "id": "000000000b3c1e5780941a41a3a8f0e88bca8c51c9ddf341fe86791f196c3da2731ff0f2",
+      "status": "Claimed",
+      "url": "https://horizon-testnet.stellar.org/claimable_balances/000000000b3c1e5780941a41a3a8f0e88bca8c51c9ddf341fe86791f196c3da2731ff0f2/operations",
+      "amount": "10.0000000",
+      "asset": "XLM",
+      "deadline": "2026-12-16T07:30:00Z",
+      "transactions": [
+        {
+          "link": "https://horizon-testnet.stellar.org/transactions/1144d422f09bf9a4b860e36549c43510b4a93cdc715cf52e6b59532a842aeb93",
+          "operation": "create_claimable_balance",
+          "source": "GAZRZ637JXV7QLMFP4NRXXWCDSWLHRO42TTQJIBKXYQ5JHY5RNMXPE3J",
+          "hash": "1144d422f09bf9a4b860e36549c43510b4a93cdc715cf52e6b59532a842aeb93",
+          "ledger": 6275783,
+          "time": "2026-12-16T06:29:29Z"
+        },
+        {
+          "link": "https://horizon-testnet.stellar.org/transactions/b4bec880354ca85ab859ce7616dc469382d68f0e4a6a0fd422a36fce316558a9",
+          "operation": "claim_claimable_balance",
+          "source": "GAOQ5DNWP4LLVAFMYBXTSKXUSU3THCC52HHJL7MWU543WA4L4M6ZLFFZ",
+          "hash": "b4bec880354ca85ab859ce7616dc469382d68f0e4a6a0fd422a36fce316558a9",
+          "ledger": 6275787,
+          "time": "2026-12-16T06:29:49Z"
+        }
+      ]
+    },
+    {
+      "id": "000000000317ec27cccce279e96cc93df0fde5ffd965dbcf91d489857087186ee6a9d4a0",
+      "status": "Reclaimed",
+      "url": "https://horizon-testnet.stellar.org/claimable_balances/000000000317ec27cccce279e96cc93df0fde5ffd965dbcf91d489857087186ee6a9d4a0/operations",
+      "amount": "10.0000000",
+      "asset": "XLM",
+      "deadline": "2026-12-16T06:31:00Z",
+      "transactions": [
+        {
+          "link": "https://horizon-testnet.stellar.org/transactions/bb1ebf0fea44c6e5e39361dbd0a7c028dce38f9b35ab9fdd5689c9787b109db1",
+          "operation": "create_claimable_balance",
+          "source": "GAZRZ637JXV7QLMFP4NRXXWCDSWLHRO42TTQJIBKXYQ5JHY5RNMXPE3J",
+          "hash": "bb1ebf0fea44c6e5e39361dbd0a7c028dce38f9b35ab9fdd5689c9787b109db1",
+          "ledger": 6275781,
+          "time": "2026-12-16T06:29:19Z"
+        },
+        {
+          "link": "https://horizon-testnet.stellar.org/transactions/e12f0f14eae07a1583ecfd28b9a9dd8f141fce5ca52cddc034d9044fed041155",
+          "operation": "claim_claimable_balance",
+          "source": "GAZRZ637JXV7QLMFP4NRXXWCDSWLHRO42TTQJIBKXYQ5JHY5RNMXPE3J",
+          "hash": "e12f0f14eae07a1583ecfd28b9a9dd8f141fce5ca52cddc034d9044fed041155",
+          "ledger": 6275805,
+          "time": "2026-12-16T06:31:19Z"
+        }
+      ]
+    }
+  ]
+}

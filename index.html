@@ -2,82 +2,175 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Orbit Stipend · Stellar Testnet</title>
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
     <header>
-      <a href="#" class="brand"><i></i>Orbit Stipend</a>
-      <div class="network">Stellar Testnet</div>
-      <button id="connect">Connect Freighter</button>
+      <a class="brand" href="#"
+        ><svg viewBox="0 0 42 42" aria-hidden="true">
+          <circle cx="21" cy="21" r="14" fill="currentColor" />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="22"
+            ry="6"
+            transform="rotate(-35 21 21)"
+            fill="none"
+            stroke="#101424"
+            stroke-width="5"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="22"
+            ry="6"
+            transform="rotate(-35 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          /></svg
+        >Orbit Stipend</a
+      >
+      <span class="network">Stellar Testnet</span
+      ><button id="connect">Connect Freighter</button>
     </header>
     <main>
       <aside>
-        <p class="eyebrow">WORKSHOP TRAVEL FUND</p>
-        <h1>One stipend.<br />One deadline.</h1>
-        <p>
-          Reserve travel funds for an attendee. They can collect before the
-          deadline. You can recover unused XLM once it passes.
-        </p>
-        <svg viewBox="0 0 360 175" aria-hidden="true">
-          <g fill="none" stroke="currentColor" transform="rotate(-18 180 88)">
-            <ellipse cx="180" cy="88" rx="158" ry="51" />
-            <ellipse cx="180" cy="88" rx="130" ry="41" stroke-dasharray="3 6" />
-            <circle cx="180" cy="88" r="71" fill="#e4edff" />
-            <path d="M22 88a158 51 0 0 0 316 0" />
-            <circle cx="54" cy="119" r="11" fill="#cbff69" />
-            <circle cx="310" cy="88" r="6" fill="currentColor" />
+        <div class="intro">
+          <div class="tag">WORKSHOP TRAVEL FUND</div>
+          <h1>Travel stipends <br />with a <em>deadline.</em></h1>
+          <p>
+            Reserve XLM for an attendee. They can claim it before the deadline.
+            After that, you can take back any unclaimed funds.
+          </p>
+        </div>
+        <svg class="planet" viewBox="0 0 500 210" aria-hidden="true">
+          <defs>
+            <radialGradient id="sun" cx=".27" cy=".12" r=".9">
+              <stop stop-color="#ffefd0" />
+              <stop offset=".31" stop-color="#ffb878" />
+              <stop offset=".67" stop-color="#ff744b" />
+              <stop offset="1" stop-color="#7f3547" />
+            </radialGradient>
+            <clipPath id="disk"><circle cx="242" cy="106" r="85" /></clipPath>
+            <pattern
+              id="stripe"
+              width="5"
+              height="5"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(-16)"
+            >
+              <path d="M0 0h5" stroke="#492136" stroke-width="1.5" />
+            </pattern>
+            <path
+              id="star"
+              d="M0-10Q1-1 9 0Q1 1 0 10Q-1 1-9 0Q-1-1 0-10"
+              fill="#ffedc8"
+            />
+          </defs>
+          <g fill="none" stroke="#8393b7" transform="rotate(-15 242 106)">
+            <ellipse
+              cx="242"
+              cy="106"
+              rx="218"
+              ry="48"
+              stroke-dasharray="3 6"
+            />
+            <ellipse cx="242" cy="106" rx="185" ry="35" stroke="#ffe3bc" />
           </g>
-          <path
-            d="M180 49q2 37 34 39-32 2-34 39-2-37-34-39 32-2 34-39"
-            fill="currentColor"
-          />
+          <circle cx="242" cy="106" r="85" fill="url(#sun)" />
+          <g clip-path="url(#disk)">
+            <path
+              d="M130 130Q275 141 333 37V205H130"
+              fill="url(#stripe)"
+              opacity=".54"
+            />
+            <path
+              d="M133 102Q256 119 335 27"
+              stroke="#fff2c9"
+              stroke-width="6"
+              opacity=".22"
+              fill="none"
+            />
+          </g>
+          <g transform="rotate(-15 242 106)" fill="none">
+            <path
+              d="M57 106a185 35 0 0 0 370 0"
+              stroke="#ffe3bc"
+              stroke-width="2"
+            />
+            <path
+              d="M24 106a218 48 0 0 0 436 0"
+              stroke="#ffebce"
+              stroke-dasharray="3 6"
+            />
+            <circle cx="373" cy="131" r="7" fill="#a9eece" />
+            <circle cx="90" cy="78" r="4" fill="#ffbe8d" />
+          </g>
+          <use href="#star" x="74" y="64" />
+          <use href="#star" x="378" y="151" />
+          <use href="#star" x="350" y="29" />
+          <use href="#star" x="131" y="187" />
         </svg>
-        <p class="eyebrow">VERIFIED EXAMPLES</p>
-        <nav>
-          <a id="example1">Claimed ↗</a><a id="example2">Reclaimed ↗</a>
+        <nav aria-label="Example receipts">
+          <div class="tag">
+            TESTNET RECEIPTS <span>· No wallet needed</span>
+          </div>
+          <a id="example1"><i>✓</i>Claimed <span>10 XLM ↗</span></a
+          ><a id="example2"><i>↶</i>Reclaimed <span>10 XLM ↗</span></a>
         </nav>
       </aside>
       <section>
         <form id="form">
-          <h2>Create stipend</h2>
-          <label
-            >Attendee address<input
-              required
-              name="recipient"
-              placeholder="G… Stellar public address"
-              autocomplete="off"
-          /></label>
-          <label
-            >Amount in XLM<input
+          <div class="tag">ORGANIZER</div>
+          <h2>Create a stipend</h2>
+          <label for="recipient">Attendee address</label
+          ><input
+            id="recipient"
+            required
+            name="recipient"
+            placeholder="G… Stellar public address"
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="56"
+          />
+          <label for="amount">Amount</label>
+          <div class="money">
+            <input
+              id="amount"
               required
               name="amount"
               inputmode="decimal"
               value="10"
-          /></label>
-          <label
-            >Claim by · local time<input
-              required
-              name="end"
-              type="datetime-local"
-          /></label>
+            /><span>XLM</span>
+          </div>
+          <label for="end">Claim deadline <small>Local time</small></label>
+          <input id="end" required name="end" type="datetime-local" />
+          <div class="presets">
+            <button type="button" data-min="3">3 min</button
+            ><button type="button" data-min="60">1 hour</button
+            ><button type="button" data-min="1440">1 day</button
+            ><button type="button" data-min="10080">7 days</button>
+          </div>
           <small id="utc"></small>
-          <button class="primary">Sign & reserve XLM</button>
-          <small
-            >Use funded testnet accounts. Allow extra XLM for fees and reserve.
-            Only public addresses belong here.</small
+          <button type="submit" class="primary">
+            Sign & reserve XLM <span>→</span>
+          </button>
+          <small class="note"
+            >Use funded Testnet accounts. Keep extra XLM for fees and
+            reserve.</small
           >
         </form>
         <article hidden>
-          <a href="#">← New stipend</a>
-          <h2 id="status"></h2>
+          <div class="row">
+            <a href="#">← New stipend</a><button id="refresh">↻ Refresh</button>
+          </div>
+          <h2 id="status" aria-live="polite"></h2>
           <div id="details"></div>
           <button id="act" class="primary" hidden></button>
-          <div class="row">
-            <button id="copy">Copy receipt link</button
-            ><button id="refresh">Refresh</button>
-          </div>
+          <button id="copy">Copy receipt link</button>
         </article>
         <div id="message" role="status"></div>
         <a id="pending" hidden target="_blank" rel="noreferrer"
@@ -86,10 +179,7 @@
       </section>
     </main>
     <footer>
-      Test XLM only · Public ledger ·
-      <a href="https://friendbot.stellar.org/" target="_blank" rel="noreferrer"
-        >Friendbot</a
-      >
+      Stellar Claimable Balances <span>Test XLM only · Public ledger</span>
     </footer>
     <script type="module" src="/main.ts"></script>
   </body>
