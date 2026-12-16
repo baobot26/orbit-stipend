@@ -14,6 +14,10 @@ The organizer imports a CSV of public addresses and amounts, checks the total an
 
 The organizer can filter expired stipends, sign to recover unclaimed funds and export the results with transaction hashes. A missed claim requires no cooperation from the attendee.
 
+In a separate [6 XLM Testnet campaign](https://baobot26.github.io/orbit-stipend/#batch/38d29318228ead0a27cefc2a869491b4996c621e780e433a674b43487c24b397), one attendee claimed 1 XLM. The organizer recovered 2 and 3 XLM in [one transaction](https://horizon-testnet.stellar.org/transactions/083a60f5b1c77f01d0541e7ba1122c1b68a6a9100f531e9db8f0a1decace0dd6). The two recovered rows share a settlement hash. This test used temporary keys with a Playwright wallet emulator.
+
+The campaign report shows the settled share of the budget and supports CSV and PDF export. Orbit checks for repeat reservations locally and across the latest 50 account transactions.
+
 ## Why Stellar
 
 Each row becomes a native XLM Claimable Balance. Two complementary time predicates give the attendee the right to claim before the deadline and the organizer the right to recover at or after it. Stellar uses ledger close time. Recovery requires a signature.

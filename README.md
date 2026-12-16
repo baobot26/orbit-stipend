@@ -10,6 +10,10 @@ Reserve workshop travel grants in a single Stellar Testnet transaction. Each att
 
 ## Verify in under a minute
 
+In a separate [6 XLM Testnet campaign](https://baobot26.github.io/orbit-stipend/#batch/38d29318228ead0a27cefc2a869491b4996c621e780e433a674b43487c24b397), one attendee claimed 1 XLM. The organizer recovered 2 and 3 XLM in [one transaction](https://horizon-testnet.stellar.org/transactions/083a60f5b1c77f01d0541e7ba1122c1b68a6a9100f531e9db8f0a1decace0dd6). The two recovered rows share a settlement hash. This test used temporary keys with a Playwright wallet emulator. [Inspect the records](evidence/campaign-testnet.json).
+
+For the original video examples, follow these steps.
+
 1. Open the **Dashboard** above without a wallet. Of 20 XLM reserved, 10 were claimed and 10 recovered.
 2. Open **CSV batch**. Two receipts share [one creation transaction](https://horizon-testnet.stellar.org/transactions/c5f2db410ed692575606155df888ebc61e4112267768669711fa85fecd5a07b0). The attendee claimed 10 XLM and the organizer recovered 7.5 XLM.
 3. Select a receipt and follow the transaction links to Horizon to verify the signer and time.
@@ -39,7 +43,7 @@ Open the local URL printed by Vite (usually http://localhost:5173). Choose **Cla
 2. Download [the sample CSV](public/stipends.csv) or paste UTF-8 text with the header `attendee,xlm`. Replace the two sample addresses with public keys of funded Testnet accounts you can use for the demo. Never paste secret keys. The two sample wallets were created for testing and may no longer be accessible.
 3. Enter one shared deadline in local time. Review the UTC conversion, every recipient and the total before signing. Use one unique G address per row and a positive decimal amount with up to seven decimal places. Files must be at most 64 KiB. A batch accepts 1–50 rows. Plain and individually quoted fields are supported. Use a period for decimals and a comma between fields.
 4. Connect Varial on Testnet. Orbit checks recipient accounts before requesting a signature. Keep additional XLM available for fees and reserves. Every row becomes a separate Claimable Balance operation in one atomic transaction. A failed operation prevents all reservations in that transaction. Network fees may still apply.
-5. Download the receipt CSV and give each attendee their own link. Localhost links work only on the same machine. The hash is shared, while each row has a distinct balance ID. Claim and recovery remain independent. If confirmation is uncertain, check the hash before retrying. Importing the same file again can create another payment.
+5. Download the receipt CSV and give each attendee their own link. Localhost links work only on the same machine. The hash is shared, while each row has a distinct balance ID. Claim and recovery remain independent. If confirmation is uncertain, check the hash before retrying. Open **Batch stipends** to find pending reservations after a reload.
 
 CSV parsing happens locally. Public keys are sent to Horizon to check accounts. All recipients in one batch are publicly associated with the same transaction. Dashboard exports and receipt downloads have extra columns and are intentionally rejected as input.
 
@@ -48,7 +52,7 @@ CSV parsing happens locally. Public keys are sent to Horizon to check accounts. 
 Open **Dashboard**. Without a connected wallet the dashboard shows the video organizer. Look for **20 XLM** reserved across two receipts, **10 claimed** and **10 reclaimed**. Use **My wallet** to check your own account or paste another organizer's public G address and select **Load fund**. Share the dashboard URL to give someone a read-only view. Anyone with the address can view this public history.
 
 - Select any total to filter. **Total reserved** is cumulative and includes settled stipends. **Awaiting claim** plus **Recoverable** is the outstanding amount. Totals exclude network fees and reserves.
-- After the deadline, refresh, select **Recoverable**, and open a row. Check the receipt and sign as the organizer to reclaim it. Each recovery needs its own wallet approval. Return via **Dashboard** to recheck the fund.
+- After the deadline, refresh, select **Recoverable**, and open a row. Check the receipt and sign as the organizer to reclaim it. For multiple recoveries, follow **Open campaign report** and select expired rows from that transaction. Return via **Dashboard** to recheck the fund.
 - **Export CSV** saves the filtered rows, including full public addresses, UTC deadlines and transaction hashes. Values are summed in integer stroops and exported with seven decimal places.
 - The dashboard scans the latest 50 account operations and can load older pages. It recognizes single and batched native XLM reservations with unique recipients matching Orbit's two time conditions, including compatible balances created elsewhere. Each row is checked against its own balance history. A warning indicates partial coverage or excluded lookups. Horizon retention and Testnet resets limit the available history. Refresh to update the snapshot.
 
@@ -76,6 +80,16 @@ Both stipends used 10 XLM on Stellar Testnet. Open [the evidence index](evidence
 | Claimed | 16:07:13 | [6248097](https://horizon-testnet.stellar.org/transactions/d0bb21ae434af1b6b023469849b00083cced48fd8ee32c6486db6735403f7a7a) | [6248099](https://horizon-testnet.stellar.org/transactions/58bb458ff07548cdaef41852dff50a8cc423ea50ccc6f4b2aec08519130cc4fd) |
 | Reclaimed | 16:03:08 | [6248101](https://horizon-testnet.stellar.org/transactions/f21b537de198f772197cd961f3e13133b6de78da411347c4774794049bf4dc2b) | [6248109](https://horizon-testnet.stellar.org/transactions/bf83e70fccf5580ad9ee1c56ac156d6d6301d986a2366ad255f8dd6def1ee8b9) |
 
+## Campaign settlement and retry protection
+
+Open a batch link or follow **Open campaign report** from a receipt. The report groups XLM by outcome and links settlement times to Horizon. The settled percentage counts claimed and recovered XLM only. Missing history stays unverified and disables the settlement CSV. You can still print the labeled report or save it as PDF.
+
+After the deadline, refresh, select expired reservations and check the total. Orbit rechecks the organizer, ledger time and every selected balance before one wallet approval. The transaction succeeds or fails as a unit. If a balance changes, refresh and select again.
+
+Before signing a single or CSV reservation, Orbit checks local fingerprints and up to 50 recent organizer transactions. It blocks identical recipient and amount sets with the same deadline, ignoring row order and decimal formatting. A different deadline triggers a confirmation. Partial overlaps, older transactions on another device and concurrent submissions from different browsers can escape detection.
+
+Orbit stores the transaction hash, fingerprints and expiry locally before broadcasting. If the response is lost, check the pending hash before retrying. An unknown hash stays pending until Horizon shows a ledger past the transaction time bound and still returns 404. Browser storage is required to reserve.
+
 ## How settlement works
 
 Stellar's native [Claimable Balances](https://developers.stellar.org/docs/build/guides/transactions/claimable-balances) enforce two complementary predicates. The attendee can claim when ledger close time is strictly before the deadline. The organizer can claim from that second onward. Recovery requires a signature. No custom contract or automatic refund. An individual receipt URL contains only a public balance ID in its fragment. Public accounts, amounts and activity are visible to anyone.
@@ -85,6 +99,7 @@ The app checks the network passphrase and signer, compares the signed transactio
 ## Checks and limits
 
 - `npm test` checks boundary time, input validation and archived evidence offline. `npm run build` type-checks and builds static assets into `dist/`.
+- Run `npm run test:campaign` with Chromium installed to reproduce the three-person campaign, lost response, duplicate block, bulk recovery and CSV verification. Allow several minutes for Friendbot and ledger closes. Public evidence goes to `runs/campaign.json`.
 - Optional live browser test with `npx playwright install chromium` then `npm run test:browser`. Set `CHROMIUM_PATH` to reuse a local Chromium executable. This test emulates Freighter messages with temporary keys and submits real Testnet transactions. A separate [live extension check](evidence/varial-testnet.json) on 15 December 2026 used Varial 5.54.0 (formerly Freighter) in isolated Chromium to sign both creation and settlement paths.
 - Testnet only, one stipend per receipt. No user interviews yet. The workshop use case is a hypothesis.
 - GitHub Actions tests and builds the static app for GitHub Pages. No signing keys or funded accounts are needed for deployment.

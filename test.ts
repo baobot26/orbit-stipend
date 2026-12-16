@@ -259,3 +259,161 @@ test("maximum CSV size creates 50 separate receipts in a single unsigned transac
     50,
   );
 });
+import { inspect, summary, recovery } from "./campaign.ts";
+import { fingerprint, canonical } from "./guard.ts";
+const creation = load("create").record;
+const campaign = {
+  ...batchReceipts(creation.envelope_xdr),
+  hash: creation.hash,
+};
+test("report matches the funding transaction, distinguishes missing history from settlement", async (t) => {
+  t.mock.method(globalThis, "fetch", async () =>
+    Response.json({ _embedded: { records: ops } }),
+  );
+  const rows = await inspect(campaign, end);
+  assert.equal(summary(campaign, rows).percent, 100);
+  assert.equal(summary(campaign, rows).amounts.Claimed, 100000000n);
+  const mismatch = await inspect({ ...campaign, hash: "0".repeat(64) }, end);
+  assert.equal(summary(campaign, mismatch).amounts.Unverified, 100000000n);
+  assert.equal(summary(campaign, mismatch).percent, 0);
+});
+test("recovery refuses wrong organizer, repeated IDs, unrelated IDs and stale selections", async (t) => {
+  await assert.rejects(recovery(campaign, recipient, [balanceId]), /organizer/);
+  for (const list of [[], [balanceId, balanceId], [load("reserve").balanceId]])
+    await assert.rejects(recovery(campaign, owner, list), /selection/);
+  let time = end - 1;
+  t.mock.method(globalThis, "fetch", async (url: string) =>
+    Response.json({
+      _embedded: {
+        records: url.includes("/ledgers")
+          ? [{ closed_at: new Date(time * 1000).toISOString() }]
+          : ops,
+      },
+    }),
+  );
+  await assert.rejects(recovery(campaign, owner, [balanceId]), /deadline/);
+  time = end;
+  await assert.rejects(recovery(campaign, owner, [balanceId]), /changed/);
+});
+test("duplicate fingerprint ignores row order and decimal spelling but scopes organizer, deadline and amount", async () => {
+  const { rows } = parseBatch(examples);
+  const key = await fingerprint(owner, rows, end);
+  assert.equal(
+    await fingerprint(
+      owner,
+      [...rows].reverse().map((r) => ({
+        ...r,
+        amount: r.amount.includes(".") ? r.amount + "0" : r.amount + ".0",
+      })),
+      end,
+    ),
+    key,
+  );
+  assert.notEqual(await fingerprint(owner, rows, end + 1), key);
+  assert.notEqual(await fingerprint(recipient, rows, end), key);
+  assert.notEqual(canonical(rows), canonical(rows.slice(1)));
+  assert.notEqual(
+    canonical(rows),
+    canonical(rows.map((r) => ({ ...r, amount: "1.0000001" }))),
+  );
+});
+
+import { attempts, duplicate, remember, reconcileAttempt } from "./guard.ts";
+function fakeHistory(t: import("node:test").TestContext) {
+  const data = new Map<string, string>();
+  const old = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+  Object.defineProperty(globalThis, "localStorage", {
+    configurable: true,
+    value: {
+      get length() {
+        return data.size;
+      },
+      key: (i: number) => [...data.keys()][i],
+      getItem: (k: string) => data.get(k) ?? null,
+      setItem: (k: string, v: string) => data.set(k, v),
+      removeItem: (k: string) => data.delete(k),
+    },
+  });
+  t.after(() => {
+    if (old) Object.defineProperty(globalThis, "localStorage", old);
+    else Reflect.deleteProperty(globalThis, "localStorage");
+  });
+}
+test("empty browser history still detects a prior batch and flags a changed cutoff", async (t) => {
+  fakeHistory(t);
+  t.mock.method(globalThis, "fetch", async () =>
+    Response.json({ _embedded: { records: [creation] } }),
+  );
+  assert.equal(
+    (await duplicate(owner, campaign.rows, end)).blocked,
+    creation.hash,
+  );
+  assert.equal(
+    (await duplicate(owner, campaign.rows, end + 60)).similar,
+    creation.hash,
+  );
+});
+test("unknown submission remains blocked through maxTime and Horizon outages", async (t) => {
+  fakeHistory(t);
+  const a = {
+    key: "key",
+    group: "group",
+    hash: creation.hash,
+    pending: true,
+    until: end,
+  };
+  remember(a);
+  let time = end,
+    status = 404;
+  t.mock.method(globalThis, "fetch", async (url: string) =>
+    url.includes("/ledgers")
+      ? Response.json({
+          _embedded: {
+            records: [{ closed_at: new Date(time * 1000).toISOString() }],
+          },
+        })
+      : new Response(null, { status }),
+  );
+  assert.equal(await reconcileAttempt(a), "pending");
+  time++;
+  status = 503;
+  await assert.rejects(reconcileAttempt(a), /Cannot verify/);
+  assert.deepEqual(attempts(), [a]);
+  status = 404;
+  assert.equal(await reconcileAttempt(a), "expired");
+  assert.deepEqual(attempts(), []);
+});
+test("bulk recovery builds one operation per expired balance and stops if any history disappears", async (t) => {
+  const second = {
+    ...campaign.rows[0],
+    id: load("reserve").balanceId,
+    recipient: Keypair.random().publicKey(),
+  };
+  const batch = { ...campaign, rows: [campaign.rows[0], second] };
+  const ids = batch.rows.map((r) => r.id);
+  let missing = false;
+  t.mock.method(globalThis, "fetch", async (url: string) => {
+    if (url.includes("/ledgers"))
+      return Response.json({
+        _embedded: {
+          records: [{ closed_at: new Date(end * 1000).toISOString() }],
+        },
+      });
+    if (url.includes("/accounts/")) return Response.json({ sequence: "123" });
+    const row = url.includes(second.id) ? second : campaign.rows[0];
+    if (missing && row === second) return new Response(null, { status: 404 });
+    if (!url.endsWith("/operations")) return Response.json({ id: row.id });
+    const op = structuredClone(ops[0]);
+    op.claimants[0].destination = row.recipient;
+    return Response.json({ _embedded: { records: [op] } });
+  });
+  const tx = await recovery(batch, owner, ids);
+  assert.deepEqual(
+    tx.operations.map(
+      (op) => op.type === "claimClaimableBalance" && op.balanceId,
+    ),
+    ids,
+  );
+  missing = true;
+  await assert.rejects(recovery(batch, owner, ids), /changed/);
+});

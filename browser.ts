@@ -1,8 +1,9 @@
+import { testWallet } from "./test-wallet.ts";
 // Exercise the production bundle with the Freighter message protocol and ephemeral testnet signers.
 import { chromium, expect } from "@playwright/test";
 import { preview } from "vite";
-import { Keypair, Transaction } from "@stellar/stellar-sdk";
-import { network } from "./stellar.ts";
+import { Keypair } from "@stellar/stellar-sdk";
+
 import assert from "node:assert/strict";
 
 const browser = await chromium.launch({
@@ -60,7 +61,9 @@ try {
   await page.click("#previewBatch");
   await expect(message).toContainText("duplicate");
   await page.click("#sampleBatch");
-  await expect(page.locator("#receipts a")).toHaveCount(2, { timeout: 20000 });
+  await expect(page.locator("#receipts > div > a")).toHaveCount(2, {
+    timeout: 20000,
+  });
   await page.reload();
   await expect(page.locator("#batchStatus")).toContainText(
     "2 reservations confirmed",
@@ -101,44 +104,7 @@ try {
   let key = a,
     wrong = true,
     cancel = true;
-  await page.exposeFunction(
-    "testWallet",
-    (data: { transactionXdr?: string; networkPassphrase?: string }) => {
-      const reply = {
-        publicKey: key.publicKey(),
-        isConnected: true,
-        networkDetails: {
-          network: "TESTNET",
-          networkPassphrase: wrong ? "different" : network,
-        },
-      };
-      if (!data.transactionXdr) return reply;
-      if (cancel) return { apiError: { message: "Cancelled" } };
-      assert.equal(data.networkPassphrase, network);
-      const tx = new Transaction(data.transactionXdr, network);
-      assert.equal(tx.source, key.publicKey());
-      tx.sign(key);
-      return {
-        ...reply,
-        signedTransaction: tx.toXDR(),
-        signerAddress: key.publicKey(),
-      };
-    },
-  );
-  await page.evaluate(() => {
-    window.addEventListener("message", async ({ data }) => {
-      if (data?.source !== "FREIGHTER_EXTERNAL_MSG_REQUEST") return;
-      const reply = await (window as any).testWallet(data);
-      window.postMessage(
-        {
-          ...reply,
-          source: "FREIGHTER_EXTERNAL_MSG_RESPONSE",
-          messagedId: data.messageId,
-        },
-        location.origin,
-      );
-    });
-  });
+  await testWallet(page, () => ({ key, wrong, cancel }));
   await page.click("#connect");
   await expect(message).toContainText("Switch Freighter");
   wrong = false;
@@ -175,6 +141,7 @@ try {
   );
   key = a;
   await page.click(".brand");
+  page.once("dialog", (d) => d.accept());
   const expiry = Math.floor(Date.now() / 60000) * 60000 + 120000;
   await page.fill(
     "[name=end]",

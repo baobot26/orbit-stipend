@@ -76,6 +76,9 @@ export async function prepare(owner: string, rows: Grant[], end: number) {
 export function batchReceipts(envelope: string) {
   const tx = new Transaction(envelope, network);
   const seen = new Set<string>();
+  if (!tx.operations.length || tx.operations.length > limit)
+    throw Error("Invalid batch size.");
+  let end = 0;
   const rows = tx.operations.map((op, i) => {
     if (
       op.type !== "createClaimableBalance" ||
@@ -94,6 +97,15 @@ export function batchReceipts(envelope: string) {
         organizer.predicate.toXdr("hex")
     )
       throw Error("Incompatible stipend recipients or deadline.");
+    const cutoff = Number(attendee.predicate.absBefore.toString());
+    if (
+      !Number.isSafeInteger(cutoff) ||
+      cutoff <= 0 ||
+      cutoff > 8640000000000 ||
+      (i && end !== cutoff)
+    )
+      throw Error("Expected one shared deadline.");
+    end = cutoff;
     seen.add(attendee.destination);
     return {
       id: tx.getClaimableBalanceId(i),
@@ -101,5 +113,5 @@ export function batchReceipts(envelope: string) {
       amount: op.amount,
     };
   });
-  return { owner: tx.source, rows };
+  return { owner: tx.source, rows, end };
 }

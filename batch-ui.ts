@@ -1,3 +1,6 @@
+import { report } from "./report.ts";
+import { recovery } from "./campaign.ts";
+import { attempts, reconcileAttempt } from "./guard.ts";
 import { batchReceipts, parseBatch, prepare } from "./batch.ts";
 import { horizon, read } from "./stellar.ts";
 import { display, units } from "./fund.ts";
@@ -88,6 +91,7 @@ export function initBatch(run: Run, wallet: () => Promise<string>, send: Send) {
     });
   };
   async function result(hash: string) {
+    el("settlement").hidden = el("bulk").hidden = true;
     if (!/^[a-f0-9]{64}$/.test(hash)) throw Error("Invalid transaction hash.");
     form.hidden = true;
     el("review").hidden = true;
@@ -100,6 +104,23 @@ export function initBatch(run: Run, wallet: () => Promise<string>, send: Send) {
     el("batchTx").textContent = hash + " ↗";
     const status = el("batchStatus");
     status.textContent = "Checking Stellar Testnet…";
+    let local;
+    try {
+      local = attempts().find((a) => a.hash === hash);
+    } catch {
+      message.textContent =
+        "Local history unavailable. Showing public Testnet data only.";
+    }
+    if (local?.pending) {
+      const state = await reconcileAttempt(local);
+      if (state !== "confirmed") {
+        status.textContent =
+          state === "pending"
+            ? "Still pending. Refresh before retrying."
+            : "No successful reservation found after the signing window. Review the hash before retrying.";
+        return;
+      }
+    }
     let record;
     try {
       record = await read("/transactions/" + hash);
@@ -113,7 +134,9 @@ export function initBatch(run: Run, wallet: () => Promise<string>, send: Send) {
       return;
     }
     status.textContent = "Unable to verify these reservations.";
-    const { owner, rows } = batchReceipts(record.envelope_xdr);
+    if (record.hash !== hash) throw Error("Mismatched campaign hash.");
+    const campaign = { ...batchReceipts(record.envelope_xdr), hash };
+    const { owner, rows } = campaign;
     status.textContent =
       rows.length +
       (rows.length === 1 ? " reservation" : " reservations") +
@@ -152,11 +175,30 @@ export function initBatch(run: Run, wallet: () => Promise<string>, send: Send) {
       link.click();
       setTimeout(() => URL.revokeObjectURL(link.href), 1000);
     };
+    await report(campaign, record.created_at, (ids) =>
+      run(async () => {
+        const target = "batch/" + hash;
+        const owner = await wallet();
+        message.textContent = "Rechecking selected balances…";
+        const tx = await recovery(campaign, owner, ids);
+        if (location.hash === "#" + target) await send(tx, target);
+      }),
+    );
   }
   return async (route: string) => {
+    el("batchTitle").textContent =
+      route === "batch" ? "Batch stipends" : "Campaign settlement";
+    el("attempts").replaceChildren();
     edit();
     el("sampleBatch").hidden = route !== "batch";
     if (route === "batch") {
+      for (const a of attempts().filter((a) => a.pending)) {
+        const link = document.createElement("a");
+        link.href = "#batch/" + a.hash;
+        link.textContent =
+          "Check pending reservation · " + a.hash.slice(0, 12) + " ↗";
+        el("attempts").append(link);
+      }
       if (!date.value || time() <= Date.now() / 1000) {
         const d = new Date(Date.now() + 3600000);
         date.value = new Date(+d - d.getTimezoneOffset() * 60000)

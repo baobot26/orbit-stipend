@@ -1,3 +1,5 @@
+import { batchReceipts } from "./batch.ts";
+import { duplicate, remember, resolveAttempt } from "./guard.ts";
 import { initBatch } from "./batch-ui.ts";
 import { dashboard } from "./dashboard.ts";
 import { demoOwner } from "./fund.ts";
@@ -198,6 +200,10 @@ async function render() {
         "/transactions/" + op.transaction_hash,
       );
   details.append(proof);
+  const campaign = document.createElement("a");
+  campaign.href = "#batch/" + r.create.transaction_hash;
+  campaign.textContent = "Open campaign report →";
+  details.append(campaign);
   if (r.signer) {
     el("act").hidden = false;
     el("act").textContent =
@@ -205,11 +211,66 @@ async function render() {
   }
 }
 async function send(tx: Awaited<ReturnType<typeof build>>, balance: string) {
+  const route = id();
+  if (tx.operations[0].type !== "createClaimableBalance")
+    return broadcast(tx, balance, route);
+  const { owner, rows, end } = batchReceipts(tx.toXDR());
+  const reserve = async () => {
+    message.textContent = "Checking for prior reservations…";
+    const match = await duplicate(owner, rows, end);
+    if (id() !== route) return;
+    if (match.blocked) {
+      pending.href = "#batch/" + match.blocked;
+      pending.textContent = "Inspect prior reservation ↗ " + match.blocked;
+      pending.hidden = false;
+      throw Error(
+        match.pending
+          ? "Previous submission still pending. Check its hash before retrying."
+          : "Duplicate blocked. Same organizer, attendees, amounts and deadline.",
+      );
+    }
+    if (
+      match.similar &&
+      !window.confirm(
+        "These attendees and amounts were previously funded under a different deadline. Reserve again?\nPrior transaction: " +
+          match.similar,
+      )
+    ) {
+      message.textContent = "Repeat reservation cancelled.";
+      return;
+    }
+    await broadcast(tx, balance, route, () =>
+      remember({
+        key: match.key,
+        group: match.group,
+        hash: hex(tx),
+        until: Number(tx.timeBounds!.maxTime),
+        pending: true,
+      }),
+    );
+  };
+  if (navigator.locks)
+    await navigator.locks.request(
+      "orbit-" + owner,
+      { ifAvailable: true },
+      (lock) => {
+        if (!lock) throw Error("Another tab is preparing a reservation.");
+        return reserve();
+      },
+    );
+  else await reserve();
+}
+async function broadcast(
+  tx: Awaited<ReturnType<typeof build>>,
+  balance: string,
+  route: string,
+  before?: () => void,
+) {
   message.textContent = "Review the transaction in Varial (Freighter).";
   const signed = await sign(tx);
   const hash = hex(tx);
-  if (balance.startsWith("batch/") && location.hash !== "#batch")
-    throw Error("Page changed. Batch not submitted.");
+  if (id() !== route) throw Error("Page changed. Nothing submitted.");
+  before?.();
   pending.href = horizon + "/transactions/" + hash;
   pending.textContent = "Check submission on Horizon ↗ " + hash;
   pending.hidden = false;
@@ -221,20 +282,28 @@ async function send(tx: Awaited<ReturnType<typeof build>>, balance: string) {
     try {
       result = await read("/transactions/" + hash);
     } catch {
-      location.hash = balance;
+      if (id() === route) location.hash = balance;
       pending.textContent =
         "Submission uncertain. Check before retrying ↗ " + hash;
       return;
     }
   }
   if (!result.successful) {
+    if (before && result.hash === hash && result.successful === false)
+      resolveAttempt(hash, false);
     pending.hidden = true;
     throw Error(
       "Transaction failed. Check funds, reserve and deadline. " +
-        (result.extras?.result_codes?.operations?.[0] ?? ""),
+        (result.extras?.result_codes?.operations?.find(
+          (code: string) => code !== "op_success",
+        ) ??
+          result.extras?.result_codes?.transaction ??
+          ""),
     );
   }
+  if (before) resolveAttempt(hash, true);
   pending.hidden = true;
+  if (id() !== route) return;
   if (id() !== balance) location.hash = balance;
   else await render();
 }

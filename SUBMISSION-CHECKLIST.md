@@ -6,15 +6,15 @@ Mốc nộp nội bộ là **22/12/2026 20:00 UTC+7**. Hạn chính thức hiệ
 
 ## Điều kiện nộp bài
 
-- [x] DoraHacks hiển thị tài khoản đã đăng ký sự kiện ngày 16/12/2026. Chưa gửi BUIDL.
+- [x] DoraHacks hiển thị tài khoản đã đăng ký sự kiện ngày 16/12/2026.
 - [ ] Kiểm tra thông tin cá nhân và điều kiện tại mục 3. Chỉ chọn `I Agree & Continue` sau khi đọc và đồng ý với thể lệ. Kiểm tra tên nhóm solo, giới hạn ký tự và định dạng link trong biểu mẫu.
-- [ ] Mở bản xem trước, kiểm tra video và link lô CSV. Dùng hash giao dịch thay cho contract ID. Không đưa khóa ví hoặc thông tin KYC vào mô tả.
+- [x] Kiểm tra trang BUIDL khi đăng xuất. Có mô tả, repo, video, lô CSV và hash giao dịch Horizon. Thông tin liên hệ riêng không hiện trên trang.
 - [x] Công khai repo GitHub, GitLab hoặc Bitbucket, gồm đầy đủ mã nguồn và giấy phép. Kiểm tra repo mở được khi đăng xuất.
 - [x] README nêu người dùng, vấn đề và tính năng hoàn thành. Ghi rõ bất kỳ phần nào đang dở hoặc dùng dữ liệu mô phỏng.
 - [x] README có mục `How to run`, phiên bản công cụ, lệnh cài, một lệnh khởi động demo, cách tạo ví testnet và biến cấu hình công khai nếu có. Chạy lại từ clone sạch.
 - [x] Chạy luồng trên Stellar testnet thật. Điều kiện on-chain của BTC là **contract ID hoặc transaction hash**. Orbit Stipend dùng các hash tạo, nhận và thu hồi để giám khảo xác minh.
 - [ ] Rà lịch sử commit và artifact của phần dự thi. Chỉ đưa vào phần chấm những gì thực hiện trong cửa sổ nhận bài. Kiểm tra quyền sử dụng mã và tài nguyên bên thứ ba. Giữ khóa ví, seed phrase và file chứa bí mật ngoài repo, video và bản ghi.
-- [ ] Nộp BUIDL trước hạn và mở lại hồ sơ để xác nhận repo, mô tả và bằng chứng hiển thị đúng. Lưu URL BUIDL và commit SHA đã kiểm chứng.
+- [x] DoraHacks xác nhận đã nhận Orbit Stipend ở Default Track, trạng thái Under review. [Quản lý bài dự thi](https://dorahacks.io/hackathon/stellar-hacks-full-orbit/build). Danh sách bài thi được BTC đặt riêng tư.
 
 Nguồn yêu cầu nộp bài và cách BTC kiểm tra. [Chi tiết sự kiện](https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail) · [Thể lệ chính thức, mục 4–5](https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules)
 
@@ -34,7 +34,7 @@ Nguồn yêu cầu nộp bài và cách BTC kiểm tra. [Chi tiết sự kiện]
 | Link `How to run` | [README](README.md#how-to-run) |
 | Demo web nếu có | [GitHub Pages](https://baobot26.github.io/orbit-stipend/) |
 | Video demo | [Xem video 2:48](https://baobot26.github.io/orbit-stipend/demo.html) |
-| BUIDL trên DoraHacks | Chờ nộp |
+| BUIDL trên DoraHacks | [Orbit Stipend #54925](https://dorahacks.io/build/54925) · Đang chờ xét duyệt |
 
 Ưu tiên [lô CSV trong video từ 02:13](https://baobot26.github.io/orbit-stipend/#batch/c5f2db410ed692575606155df888ebc61e4112267768669711fa85fecd5a07b0). Một giao dịch tạo 17,5 XLM, người nhận lấy 10 XLM và chủ quỹ thu hồi 7,5 XLM. [Dashboard mặc định](https://baobot26.github.io/orbit-stipend/#dashboard) dùng ví khác với hai khoản riêng tổng 20 XLM. Đã đối chiếu cả ba giao dịch của lô CSV với Horizon ngày 16/12/2026.
 

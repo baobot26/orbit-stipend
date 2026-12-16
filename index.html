@@ -127,6 +127,11 @@
           <a id="example1"><i>✓</i>Claimed <span>10 XLM ↗</span></a
           ><a id="example2"><i>↶</i>Reclaimed <span>10 XLM ↗</span></a>
         </nav>
+        <a
+          class="campaign-link"
+          href="#batch/c5f2db410ed692575606155df888ebc61e4112267768669711fa85fecd5a07b0"
+          >Explore a settled campaign · 17.5 XLM ↗</a
+        >
       </aside>
       <section>
         <form id="form">
@@ -225,7 +230,7 @@
           <div class="fund-head">
             <div>
               <div class="tag">ORGANIZER · STELLAR TESTNET</div>
-              <h2>Batch stipends</h2>
+              <h2 id="batchTitle">Batch stipends</h2>
             </div>
             <div class="tools">
               <a
@@ -235,7 +240,13 @@
               ><a href="#">← Single stipend</a>
             </div>
           </div>
+          <div id="attempts"></div>
           <form id="csvForm">
+            <small
+              >Duplicate checks use this browser and the organizer’s last 50
+              transactions. Public hashes and fingerprints stay on this
+              device.</small
+            >
             <div class="import-grid">
               <div>
                 <label for="csvFile"
@@ -282,7 +293,30 @@
           <div id="completedBatch" hidden>
             <h3 id="batchStatus" aria-live="polite"></h3>
             <a id="batchTx" target="_blank" rel="noreferrer"></a>
+            <div id="settlement" hidden>
+              <div id="campaignTotals"></div>
+              <div id="distribution" aria-hidden="true"></div>
+              <div id="campaignFacts"></div>
+              <div class="tools">
+                <button id="shareCampaign">Copy report link</button>
+                <button id="printCampaign">Print / PDF</button>
+                <button id="exportCampaign">Settlement CSV ↓</button>
+              </div>
+            </div>
             <div id="receipts"></div>
+            <div id="bulk" hidden>
+              <div class="tools">
+                <button id="selectAll">Select all expired</button>
+                <strong id="recoveryTotal" aria-live="polite"></strong>
+                <button class="new" id="recover" hidden>
+                  Reclaim selected
+                </button>
+              </div>
+              <small
+                >Organizer only · One signature. All selected balances must
+                still be recoverable.</small
+              >
+            </div>
             <div class="tools">
               <button id="checkBatch">Refresh</button
               ><button id="saveBatch">Download receipts ↓</button

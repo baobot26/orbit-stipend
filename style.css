@@ -837,3 +837,147 @@ main.overview {
 footer a {
   color: var(--mint);
 }
+.campaign-link {
+  display: block;
+  color: var(--mint);
+  margin-top: 18px;
+  font-weight: 750;
+}
+#attempts a {
+  display: block;
+  background: #fff1d9;
+  padding: 14px;
+  margin-block: 10px;
+  border-radius: 10px;
+}
+#campaignTotals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin: 18px 0 12px;
+}
+#campaignTotals > div {
+  border-radius: 12px;
+  background: #f1f4fa;
+  padding: 14px;
+  box-shadow: inset 0 3px var(--tone);
+}
+#campaignTotals strong {
+  display: block;
+  color: var(--tone);
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+#campaignTotals > div:first-child {
+  background: var(--ink);
+  color: white;
+}
+#campaignTotals > div:first-child strong {
+  color: var(--mint);
+}
+#distribution {
+  display: flex;
+  height: 10px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+#campaignFacts {
+  margin: 14px 0;
+  font: 13px/1.7 var(--mono);
+  color: #4a566f;
+  overflow-wrap: anywhere;
+}
+#campaignFacts strong {
+  color: var(--ink);
+  font:
+    800 17px/2 "Manrope Variable",
+    sans-serif;
+}
+#campaignFacts b {
+  color: #913814;
+}
+#receipts input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  accent-color: #1a6d56;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+#receipts .outcome {
+  width: 220px;
+  color: #274679;
+  font-size: 14px;
+}
+.outcome small {
+  display: block;
+  font: 12px/1.5 var(--mono);
+  overflow-wrap: anywhere;
+}
+.outcome small + small {
+  display: none;
+}
+#bulk:not([hidden]) {
+  background: #fff0df;
+  padding: 14px;
+  border-radius: 12px;
+  margin-top: 16px;
+}
+#bulk .tools {
+  margin: 0 0 8px;
+}
+@media (max-width: 760px) {
+  #campaignTotals {
+    grid-template-columns: 1fr 1fr;
+  }
+  #campaignTotals > div:first-child {
+    grid-column: 1/-1;
+  }
+  #receipts .outcome {
+    width: 100%;
+  }
+  #receipts input + span {
+    flex-basis: 80%;
+  }
+}
+@media print {
+  body,
+  main.overview,
+  .overview section {
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+  }
+  header,
+  footer,
+  .tools,
+  #message,
+  #pending,
+  #attempts,
+  #bulk,
+  #receipts a,
+  #receipts input {
+    display: none !important;
+  }
+  #receipts {
+    max-height: none;
+    overflow: visible;
+  }
+  #receipts > div,
+  #campaignTotals {
+    break-inside: avoid;
+  }
+  .outcome small + small {
+    display: block;
+  }
+  #campaignTotals > div:first-child,
+  #campaignTotals > div:first-child strong {
+    background: white;
+    color: black;
+  }
+  #campaignTotals {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

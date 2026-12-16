@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build --base=./ && node package-demo.mjs",
     "demo:testnet": "tsx demo.ts",
+    "test:campaign": "npm run build && tsx campaign-browser.ts",
     "test:browser": "npm run build && tsx browser.ts"
   },
   "type": "module",
