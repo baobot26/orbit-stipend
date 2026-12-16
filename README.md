@@ -1,5 +1,7 @@
 # Orbit Stipend
 
+[![Test and publish](https://github.com/baobot26/orbit-stipend/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/baobot26/orbit-stipend/actions/workflows/pages.yml)
+
 [**Open app**](https://baobot26.github.io/orbit-stipend/) · [Watch the 2:48 demo](https://baobot26.github.io/orbit-stipend/demo.html) · [Dashboard](https://baobot26.github.io/orbit-stipend/#dashboard) · [CSV batch](https://baobot26.github.io/orbit-stipend/#batch/c5f2db410ed692575606155df888ebc61e4112267768669711fa85fecd5a07b0) · [MIT](LICENSE)
 
 Reserve workshop travel grants in a single Stellar Testnet transaction. Each attendee gets an individual receipt and a deadline. Organizers can recover unclaimed XLM and export settlement records.
@@ -20,7 +22,7 @@ The video combines screenshots from the app and Varial 5.54.0 on 16 December 202
 
 ## How to run
 
-Tested on Windows PowerShell with Node.js 22.23.4 and npm 10.9.9. To start from a clean checkout, run
+Tested on Windows PowerShell with Node.js 22.23.4 and npm 10.9.9. To start from a clean checkout, use the following commands.
 
 ```powershell
 git clone https://github.com/baobot26/orbit-stipend.git

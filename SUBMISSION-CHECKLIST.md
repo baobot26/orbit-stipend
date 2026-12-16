@@ -7,7 +7,7 @@ Mốc nộp nội bộ là **22/12/2026 20:00 UTC+7**. Hạn chính thức hiệ
 ## Điều kiện nộp bài
 
 - [ ] Đăng ký solo trên DoraHacks và rà điều kiện tham gia tại mục 3 của thể lệ. Mở form Submit Build cho đúng sự kiện.
-- [ ] Công khai repo GitHub, GitLab hoặc Bitbucket, gồm đầy đủ mã nguồn và giấy phép. Kiểm tra repo mở được khi đăng xuất.
+- [x] Công khai repo GitHub, GitLab hoặc Bitbucket, gồm đầy đủ mã nguồn và giấy phép. Kiểm tra repo mở được khi đăng xuất.
 - [x] README nêu người dùng, vấn đề và tính năng hoàn thành. Ghi rõ bất kỳ phần nào đang dở hoặc dùng dữ liệu mô phỏng.
 - [x] README có mục `How to run`, phiên bản công cụ, lệnh cài, một lệnh khởi động demo, cách tạo ví testnet và biến cấu hình công khai nếu có. Chạy lại từ clone sạch.
 - [x] Chạy luồng trên Stellar testnet thật. Điều kiện on-chain của BTC là **contract ID hoặc transaction hash**. Orbit Stipend dùng các hash tạo, nhận và thu hồi để giám khảo xác minh.
@@ -18,8 +18,8 @@ Nguồn yêu cầu nộp bài và cách BTC kiểm tra. [Chi tiết sự kiện]
 
 ## Tài liệu đi kèm
 
-- [ ] Thêm link demo web nếu có, ưu tiên link tra cứu mẫu mở được công khai. Kiểm tra link trong cửa sổ ẩn danh. README có đường dẫn chạy local để giám khảo tái hiện.
-- [ ] Thêm link video quay sẵn 2–3 phút theo [dàn ý video](VIDEO-OUTLINE.md). Mở link khi đăng xuất để kiểm tra quyền xem. Video là phần bổ sung tự chọn theo thể lệ.
+- [x] Thêm link demo web nếu có, ưu tiên link tra cứu mẫu mở được công khai. Kiểm tra link trong cửa sổ ẩn danh. README có đường dẫn chạy local để giám khảo tái hiện.
+- [x] Thêm link video quay sẵn 2–3 phút theo [dàn ý video](VIDEO-OUTLINE.md). Mở link khi đăng xuất để kiểm tra quyền xem. Video là phần bổ sung tự chọn theo thể lệ.
 - [x] Lưu JSON công khai từ Horizon cho các giao dịch mẫu, kèm ngày chạy UTC và các hash có thể nhấp. Trước khi nộp, kiểm tra hash còn tra được. Nếu testnet đã reset, chạy lại kịch bản trong thời gian nhận bài và cập nhật link cùng bằng chứng. [Thông tin về Stellar testnet](https://developers.stellar.org/docs/networks)
 - [ ] Nếu được thông báo có giải, hoàn tất xác minh danh tính qua Didit, địa chỉ Stellar do mình kiểm soát và giấy tờ được BTC yêu cầu trong 14 ngày kể từ thông báo. [Thể lệ chính thức, mục 7](https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules)
 
@@ -28,7 +28,7 @@ Nguồn yêu cầu nộp bài và cách BTC kiểm tra. [Chi tiết sự kiện]
 | Mục | Giá trị |
 |---|---|
 | Repo công khai | [baobot26/orbit-stipend](https://github.com/baobot26/orbit-stipend) |
-| Commit mã đã kiểm tra | [Lịch sử main](https://github.com/baobot26/orbit-stipend/commits/main/) · Ghi SHA cuối khi nộp |
+| Commit mã đã kiểm tra | [b5fbfb2](https://github.com/baobot26/orbit-stipend/commit/b5fbfb24305dbbda07b967baaca5658c4ccc97f7) · Clone sạch và [deploy thành công](https://github.com/baobot26/orbit-stipend/actions/runs/49745636414) ngày 16/12. Ghi SHA cuối khi nộp. |
 | Link `How to run` | [README](README.md#how-to-run) |
 | Demo web nếu có | [GitHub Pages](https://baobot26.github.io/orbit-stipend/) |
 | Video demo | [Xem video 2:48](https://baobot26.github.io/orbit-stipend/demo.html) |

@@ -2,6 +2,7 @@ name: Test and publish
 on:
   push:
     branches: [main]
+    paths-ignore: ["*.md", "evidence/*.md", ".github/*.png"]
   pull_request:
   workflow_dispatch:
 
