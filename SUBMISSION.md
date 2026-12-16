@@ -1,25 +1,38 @@
 # Orbit Stipend
 
-[Live app](https://baobot26.github.io/orbit-stipend/) · [Demo video](https://baobot26.github.io/orbit-stipend/demo.html) · [Source code](https://github.com/baobot26/orbit-stipend) · [How to run](https://github.com/baobot26/orbit-stipend#how-to-run)
+Fund workshop stipends in one transaction and recover unclaimed XLM after the deadline.
 
-## Short pitch
+## Where did the travel budget go?
 
-Workshop organizers can reserve travel funds for an attendee and recover unused XLM after a deadline. Both parties can verify the outcome from one public receipt. Organizers can import up to 50 attendees from CSV, reserve each stipend with one shared transaction, reconcile multiple stipends, filter funds eligible for recovery and export transaction records.
+A workshop approves 17.5 XLM for two attendees. One collects 10 XLM. The other misses the deadline. Can the organizer recover the remaining 7.5 XLM and show exactly what happened?
+
+[Open the two live receipts](https://baobot26.github.io/orbit-stipend/#batch/c5f2db410ed692575606155df888ebc61e4112267768669711fa85fecd5a07b0) · [Watch the 2:48 demo](https://baobot26.github.io/orbit-stipend/demo.html)
+
+## From a spreadsheet to individual receipts
+
+The organizer imports a CSV of public addresses and amounts, checks the total and deadline, then signs once in Varial (formerly Freighter). Stellar creates all the reservations together. Each attendee gets a separate receipt link. Anyone can inspect it, but only the designated wallet can collect before the cutoff.
+
+The organizer can filter expired stipends, sign to recover unclaimed funds and export the results with transaction hashes. A missed claim requires no cooperation from the attendee.
 
 ## Why Stellar
 
-A Stellar Claimable Balance holds each stipend with two complementary time predicates. Before the deadline the attendee can collect. After the deadline the organizer can sign to recover the remaining funds. Stellar enforces the cutoff at ledger close. The receipt reconstructs settlement from successful Horizon operations even after the balance disappears.
+Each row becomes a native XLM Claimable Balance. Two complementary time predicates give the attendee the right to claim before the deadline and the organizer the right to recover at or after it. Stellar uses ledger close time. Recovery requires a signature.
 
-## Try it
+Once a balance is consumed, its absence alone cannot tell an organizer who collected. Orbit checks the creation and settlement operations in Horizon against the balance ID and signing account. That keeps the receipt verifiable while the history is available, without a custody service or custom contract.
 
-Choose Import CSV → View demo batch to inspect the two balances created with one Varial signature. Open Dashboard from the home page to see both individual stipends and compare the 10 XLM claimed with the 10 XLM recovered. Select Claimed or Reclaimed, then open the matching row. Each example opens a real Stellar Testnet receipt without requiring a wallet. Compare the two signing accounts, deadline and transaction links. For a fresh run, follow the [setup guide](README.md#how-to-run) or run `npm run demo:testnet` after installing dependencies.
+## Verify the result without a wallet
 
-- [Attendee claim](https://horizon-testnet.stellar.org/claimable_balances/000000000b3c1e5780941a41a3a8f0e88bca8c51c9ddf341fe86791f196c3da2731ff0f2/operations)
-- [Organizer recovery](https://horizon-testnet.stellar.org/claimable_balances/000000000317ec27cccce279e96cc93df0fde5ffd965dbcf91d489857087186ee6a9d4a0/operations)
-- [Video transaction records](evidence/video-testnet.json)
+Open the batch above and follow each receipt to Horizon. Both start with the same funding hash and end with different signers. All times below are UTC on 16 December 2026, Stellar Testnet.
 
-- [CSV batch and independent settlements](evidence/batch-testnet.json)
+- 07:31:29 — [One transaction reserves 17.5 XLM](https://horizon-testnet.stellar.org/transactions/c5f2db410ed692575606155df888ebc61e4112267768669711fa85fecd5a07b0).
+- 07:31:49 — [The first attendee claims 10 XLM](https://horizon-testnet.stellar.org/transactions/2b6449f91ec6ce5bf337439bf83c8135d926b8102d75ddcee69551debc3031a1).
+- 07:34:00 — The shared claim window closes.
+- 07:34:19 — [The organizer recovers 7.5 XLM](https://horizon-testnet.stellar.org/transactions/6fd99753c67269937fe4b162e36402312d07b9d9b5ded88c73494a30723cdcb9).
+
+[Source and setup](https://github.com/baobot26/orbit-stipend#how-to-run) · [Balance IDs and transaction records](https://github.com/baobot26/orbit-stipend/blob/main/evidence/batch-testnet.json)
+
+With Node.js 22, run `npm ci` and `npm run dev`. Run `npm run demo:testnet` for fresh single stipends, including early recovery, late claim and duplicate claim attempts.
 
 ## Scope
 
-Solo MVP for workshop travel stipends. Testnet XLM only, one recipient per balance. The organizer signs recovery manually. No custody service or dedicated backend. The proposed user need still needs validation with workshop organizers.
+Solo Testnet prototype. The importer supports up to 50 rows. The live batch above demonstrates two. Addresses and amounts are public. Testnet history can reset. The next step is to test the reconciliation workflow with workshop organizers.

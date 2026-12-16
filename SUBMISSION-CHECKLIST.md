@@ -6,7 +6,9 @@ Mốc nộp nội bộ là **22/12/2026 20:00 UTC+7**. Hạn chính thức hiệ
 
 ## Điều kiện nộp bài
 
-- [ ] Đăng ký solo trên DoraHacks và rà điều kiện tham gia tại mục 3 của thể lệ. Mở form Submit Build cho đúng sự kiện.
+- [x] DoraHacks hiển thị tài khoản đã đăng ký sự kiện ngày 16/12/2026. Chưa gửi BUIDL.
+- [ ] Kiểm tra thông tin cá nhân và điều kiện tại mục 3. Chỉ chọn `I Agree & Continue` sau khi đọc và đồng ý với thể lệ. Kiểm tra tên nhóm solo, giới hạn ký tự và định dạng link trong biểu mẫu.
+- [ ] Mở bản xem trước, kiểm tra video và link lô CSV. Dùng hash giao dịch thay cho contract ID. Không đưa khóa ví hoặc thông tin KYC vào mô tả.
 - [x] Công khai repo GitHub, GitLab hoặc Bitbucket, gồm đầy đủ mã nguồn và giấy phép. Kiểm tra repo mở được khi đăng xuất.
 - [x] README nêu người dùng, vấn đề và tính năng hoàn thành. Ghi rõ bất kỳ phần nào đang dở hoặc dùng dữ liệu mô phỏng.
 - [x] README có mục `How to run`, phiên bản công cụ, lệnh cài, một lệnh khởi động demo, cách tạo ví testnet và biến cấu hình công khai nếu có. Chạy lại từ clone sạch.
@@ -28,11 +30,13 @@ Nguồn yêu cầu nộp bài và cách BTC kiểm tra. [Chi tiết sự kiện]
 | Mục | Giá trị |
 |---|---|
 | Repo công khai | [baobot26/orbit-stipend](https://github.com/baobot26/orbit-stipend) |
-| Commit mã đã kiểm tra | [b5fbfb2](https://github.com/baobot26/orbit-stipend/commit/b5fbfb24305dbbda07b967baaca5658c4ccc97f7) · Clone sạch và [deploy thành công](https://github.com/baobot26/orbit-stipend/actions/runs/49745636414) ngày 16/12. Ghi SHA cuối khi nộp. |
+| Commit mã đã kiểm tra | [8bdd898](https://github.com/baobot26/orbit-stipend/commit/8bdd898e8ccddcf7c40cb6950017f0c263fc2a8d) · [Deploy thành công](https://github.com/baobot26/orbit-stipend/actions/runs/49745858023) ngày 16/12. Ghi SHA cuối khi nộp. |
 | Link `How to run` | [README](README.md#how-to-run) |
 | Demo web nếu có | [GitHub Pages](https://baobot26.github.io/orbit-stipend/) |
 | Video demo | [Xem video 2:48](https://baobot26.github.io/orbit-stipend/demo.html) |
 | BUIDL trên DoraHacks | Chờ nộp |
+
+Ưu tiên [lô CSV trong video từ 02:13](https://baobot26.github.io/orbit-stipend/#batch/c5f2db410ed692575606155df888ebc61e4112267768669711fa85fecd5a07b0). Một giao dịch tạo 17,5 XLM, người nhận lấy 10 XLM và chủ quỹ thu hồi 7,5 XLM. [Dashboard mặc định](https://baobot26.github.io/orbit-stipend/#dashboard) dùng ví khác với hai khoản riêng tổng 20 XLM. Đã đối chiếu cả ba giao dịch của lô CSV với Horizon ngày 16/12/2026.
 
 Bảng dưới đây ghi lần thử CLI ngày 14/12. Khi nộp video, dùng các hash ngày 16/12 trong [bằng chứng video](evidence/video-testnet.json). Bằng chứng chi tiết cần có mạng `Stellar Testnet`, số XLM, địa chỉ ví công khai, hạn UTC, thời điểm đóng ledger của từng giao dịch, và số ledger. Kiểm tra hash qua `https://horizon-testnet.stellar.org/transactions/<hash>` hoặc explorer testnet.
 
