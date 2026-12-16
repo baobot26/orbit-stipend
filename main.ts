@@ -1,3 +1,5 @@
+import { dashboard } from "./dashboard.ts";
+import { demoOwner } from "./fund.ts";
 import { address, sign, hex } from "./wallet.ts";
 import {
   build,
@@ -11,7 +13,7 @@ import {
 import { lookup } from "./receipt.ts";
 
 const el = (id: string) => document.getElementById(id)!;
-const form = document.querySelector("form")!,
+const form = document.querySelector<HTMLFormElement>("#form")!,
   article = document.querySelector("article")!;
 const message = el("message"),
   pending = el("pending") as HTMLAnchorElement;
@@ -76,6 +78,7 @@ async function run(work: () => Promise<void>) {
 async function wallet() {
   const key = await address(!connected);
   connected = key;
+  el("fundLink").setAttribute("href", "#dashboard/" + key);
   el("connect").textContent =
     key.slice(0, 6) + "…" + key.slice(-6) + " · Reconnect";
   return key;
@@ -83,8 +86,14 @@ async function wallet() {
 el("connect").onclick = () =>
   run(async () => {
     connected = "";
-    message.textContent = "Connected on Testnet · " + (await wallet());
+    const key = await wallet();
+    message.textContent = "Connected on Testnet · " + key;
+    if (!el("fund").hidden) {
+      if (id() === "dashboard/" + key) await loadDashboard(key);
+      else location.hash = "dashboard/" + key;
+    }
   });
+const loadDashboard = dashboard(run, wallet);
 async function render() {
   const balance = id();
   for (const a of document.querySelectorAll<HTMLAnchorElement>("nav a")) {
@@ -99,6 +108,17 @@ async function render() {
   el("act").hidden = true;
   const details = el("details");
   details.replaceChildren();
+  const show = balance === "dashboard" || balance.startsWith("dashboard/");
+  document.querySelector("main")!.classList.toggle("overview", show);
+  el("fund").hidden = !show;
+  if (show) {
+    article.hidden = true;
+    const key = balance.split("/")[1] || connected || demoOwner;
+    el("fundLink").setAttribute("href", "#dashboard/" + key);
+    await loadDashboard(key);
+    return;
+  }
+  el("fundLink").setAttribute("href", "#dashboard/" + (connected || demoOwner));
   if (!balance) return;
   el("status").textContent = "Verifying…";
   let r;
@@ -108,6 +128,7 @@ async function render() {
     el("status").textContent = "Unverified";
     throw e;
   }
+  el("fundLink").setAttribute("href", "#dashboard/" + r.owner);
   el("status").textContent = r.status;
   const amount = document.createElement("b");
   amount.textContent =
@@ -242,5 +263,8 @@ el("copy").onclick = () =>
       : "Receipt link copied.";
   });
 el("refresh").onclick = () => run(render);
-window.onhashchange = () => run(render);
+window.onhashchange = () => {
+  window.scrollTo(0, 0);
+  void run(render);
+};
 void run(render);

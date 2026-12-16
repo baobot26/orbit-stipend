@@ -24,6 +24,25 @@ try {
     }
   };
   await page.goto(url);
+  await page.click("#fundLink");
+  await expect(page.locator("#entries a")).toHaveCount(2, { timeout: 30000 });
+  await expect(page.locator("#cards strong")).toHaveText([
+    "20",
+    "0",
+    "0",
+    "10",
+    "10",
+  ]);
+  await page.click('[data-group="Claimed"]');
+  await expect(page.locator("#entries a")).toHaveCount(1);
+  const download = page.waitForEvent("download");
+  await page.click("#export");
+  const { readFile } = await import("node:fs/promises");
+  const csv = await readFile(await (await download).path(), "utf8");
+  assert.ok(csv.includes(",Claimed,") && !csv.includes(",Reclaimed,"));
+  await page.click("#entries a");
+  await check("Claimed");
+  await page.click(".brand");
   await page.click('[data-min="3"]');
   await expect(page.locator('[data-min="3"]')).toHaveAttribute(
     "aria-pressed",
@@ -140,10 +159,33 @@ try {
   await page.click("form .primary");
   await check("Ready to claim");
   console.log("Awaiting second deadline", page.url());
+  const second = page.url();
+  await page.click("#fundLink");
+  await expect(page.locator("#entries a")).toHaveCount(2, { timeout: 30000 });
+  await expect(page.locator("#cards strong")).toHaveText([
+    "20",
+    "10",
+    "0",
+    "10",
+    "0",
+  ]);
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
+  assert.ok(second.includes("#000"));
   await new Promise((resolve) =>
     setTimeout(resolve, Math.max(0, expiry + 8000 - Date.now())),
   );
-  await page.click("#refresh");
+  await page.click("#reloadFund");
+  await expect(page.locator("#cards strong")).toHaveText(
+    ["20", "0", "10", "10", "0"],
+    { timeout: 30000 },
+  );
+  await page.click('[data-group="Ready to reclaim"]');
+  await page.click("#entries a");
+  assert.equal(page.url(), second);
   await check("Ready to reclaim");
   await page.click("#act");
   await check("Reclaimed");
@@ -151,6 +193,12 @@ try {
     "Reclaimed",
     await page.locator("#details details a").allTextContents(),
   );
+  await page.click("#fundLink");
+  await expect(page.locator("#cards strong")).toHaveText(
+    ["20", "0", "0", "10", "10"],
+    { timeout: 30000 },
+  );
+  console.log("Verified fund through both settlements");
 } finally {
   await browser.close();
   await server.close();

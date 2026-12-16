@@ -60,3 +60,82 @@ test("recorded testnet rejections", () => {
     );
   }
 });
+import { candidate, csv, display, totals, units, loadFund } from "./fund.ts";
+test("derive a balance ID from the actual creation envelope and skip unrelated operations", () => {
+  const entry = { ...ops[0], transaction: load("create").record };
+  assert.equal(candidate(entry, owner), balanceId);
+  assert.equal(candidate(entry, recipient), undefined);
+  assert.equal(candidate({ ...entry, asset: "USD" }, owner), undefined);
+  assert.equal(
+    candidate({ ...entry, transaction_successful: false }, owner),
+    undefined,
+  );
+  assert.equal(
+    candidate(
+      { ...entry, transaction: { ...entry.transaction, operation_count: 2 } },
+      owner,
+    ),
+    undefined,
+  );
+  assert.throws(() => candidate({ ...entry, transaction: undefined }, owner));
+});
+test("aggregate every status in stroops without floating point rounding", () => {
+  const rows = [
+    "Ready to claim",
+    "Ready to reclaim",
+    "Claimed",
+    "Reclaimed",
+  ].map((status, i) => ({
+    ...reconcile(balanceId, ops, end),
+    id: balanceId,
+    status,
+    amount: i ? "0.0000001" : "922337203685.4775807",
+  }));
+  const sum = totals(rows);
+  assert.equal(display(sum.get("All")!), "922337203685.477581");
+  assert.equal(sum.get("Ready to reclaim"), 1n);
+  assert.equal(display(units("10.0000000")), "10");
+  assert.equal(display(0n), "0");
+  assert.throws(() => units("1.00000001"));
+});
+test("CSV keeps both transaction hashes and leaves open settlements blank", () => {
+  const row = { ...reconcile(balanceId, ops, end), id: balanceId };
+  const open = { ...reconcile(balanceId, [ops[0]], end), id: balanceId };
+  const [, closed, pending] = csv([row, open]).split("\r\n");
+  assert.ok(
+    closed.includes(row.create.transaction_hash) &&
+      closed.endsWith(row.finish!.transaction_hash),
+  );
+  assert.ok(pending.endsWith(",,"));
+});
+test("partial history, duplicate entries and unavailable receipts", async (t) => {
+  const entry = { ...ops[0], transaction: load("create").record };
+  const reserve = load("reserve");
+  const other = {
+    ...load(reserve.balanceId)._embedded.records[0],
+    transaction: reserve.record,
+  };
+  t.mock.method(globalThis, "fetch", async (url: string) => {
+    if (url.includes("/accounts/"))
+      return Response.json({
+        _embedded: {
+          records: url.includes("cursor=") ? [other] : Array(50).fill(entry),
+        },
+      });
+    if (url.includes("/ledgers"))
+      return Response.json({
+        _embedded: { records: [{ closed_at: ops[1].created_at }] },
+      });
+    if (url.includes(balanceId))
+      return Response.json({ _embedded: { records: ops } });
+    return new Response(null, { status: 503 });
+  });
+  const page = await loadFund(owner, 1);
+  assert.equal(page.more, true);
+  assert.equal(page.rows.length, 1);
+  const all = await loadFund(owner, 2);
+  assert.equal(all.more, false);
+  assert.equal(all.rows.length, 1);
+  assert.equal(all.missing, 1);
+  await assert.rejects(loadFund("invalid", 1));
+});

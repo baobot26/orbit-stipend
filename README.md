@@ -4,7 +4,7 @@ A workshop organizer can reserve **10 testnet XLM** for an attendee's travel and
 
 ## Watch and verify
 
-[Watch the 2:06 demo](Orbit-Stipend.mp4) · [English captions](Orbit-Stipend.en.srt) · [Transaction evidence](evidence/video-testnet.json)
+[Watch the 2:20 demo](Orbit-Stipend.mp4) · [English captions](Orbit-Stipend.en.srt) · [Transaction evidence](evidence/video-testnet.json)
 
 The video combines screenshots from the app and Varial 5.54.0 on 16 December 2026. Captions are embedded. Ledger waits are shortened. The two sample links in the app open the balances shown in the video. Compare the signer and deadline against the transaction times.
 
@@ -18,6 +18,15 @@ npm run dev
 ```
 
 Open the local URL printed by Vite (usually http://localhost:5173). Choose **Claimed** or **Reclaimed** to fetch real receipts from [Horizon Testnet](https://horizon-testnet.stellar.org). No account, API key, backend or environment settings required for reading.
+
+### Manage a workshop fund
+
+Open **Dashboard**. Without a connected wallet the dashboard shows the video organizer. Look for **20 XLM** reserved across two receipts, **10 claimed** and **10 reclaimed**. Use **My wallet** to check your own account or paste another organizer's public G address and select **Load fund**. Share the dashboard URL to give someone a read-only view. Anyone with the address can view this public history.
+
+- Select any total to filter. **Total reserved** is cumulative and includes settled stipends. **Awaiting claim** plus **Recoverable** is the outstanding amount. Totals exclude network fees and reserves.
+- After the deadline, refresh, select **Recoverable**, and open a row. Check the receipt and sign as the organizer to reclaim it. Each recovery needs its own wallet approval. Return via **Dashboard** to recheck the fund.
+- **Export CSV** saves the filtered rows, including full public addresses, UTC deadlines and transaction hashes. Values are summed in integer stroops and exported with seven decimal places.
+- The dashboard scans the latest 50 account operations and can load older pages. It recognizes single-operation native XLM reservations matching Orbit's two time conditions, including compatible balances created elsewhere. Each row is checked against its own balance history. A warning indicates partial coverage or excluded lookups. Horizon retention and Testnet resets limit the available history. Refresh to update the snapshot.
 
 ### Reproduce with no extension
 

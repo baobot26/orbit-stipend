@@ -1,7 +1,7 @@
 import { now, read, validId } from "./stellar.ts";
 
 type Predicate = { abs_before_epoch?: string; not?: Predicate };
-type Op = {
+export type Op = {
   transaction_successful: boolean;
   transaction_hash: string;
   source_account: string;
@@ -62,11 +62,11 @@ export function reconcile(id: string, ops: Op[], time: number) {
     signer: finish ? null : eligible(time),
   };
 }
-export async function lookup(id: string) {
+export async function lookup(id: string, ledgerTime?: number) {
   if (!validId(id)) throw Error("Invalid balance ID.");
   const [page, time] = await Promise.all([
     read("/claimable_balances/" + id + "/operations"),
-    now(),
+    ledgerTime ?? now(),
   ]);
   const receipt = reconcile(id, page._embedded.records, time);
   if (!receipt.finish) {

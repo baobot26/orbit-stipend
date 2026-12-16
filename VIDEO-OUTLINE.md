@@ -1,8 +1,8 @@
-# Demo dự thi · 2 phút 06 giây
+# Demo dự thi · 2 phút 20 giây
 
 [Bản dựng MP4](Orbit-Stipend.mp4) · [Phụ đề tiếng Anh](Orbit-Stipend.en.srt) · [Giao dịch video](evidence/video-testnet.json)
 
-Bản ngày 16/12 ghép 18 ảnh chụp giao diện và cửa sổ Varial thật, mỗi cảnh 7 giây, không có âm thanh. Phụ đề đã nằm trong hình. Chỉ cần file SRT nếu muốn nhập lời dẫn vào công cụ dựng.
+Bản ngày 16/12 ghép 20 ảnh chụp giao diện và cửa sổ Varial thật, mỗi cảnh 7 giây, không có âm thanh. Phụ đề đã nằm trong hình. Chỉ cần file SRT nếu muốn nhập lời dẫn vào công cụ dựng.
 
 | Mốc | Nội dung |
 |---|---|
@@ -11,7 +11,8 @@ Bản ngày 16/12 ghép 18 ảnh chụp giao diện và cửa sổ Varial thật
 | 0:28–0:56 | Tạo khoản thứ hai, xem điều kiện và gửi giao dịch |
 | 0:56–1:31 | Đổi tài khoản, nhận trước hạn, mở bằng chứng |
 | 1:31–1:59 | Quay lại khoản đầu, ký thu hồi sau hạn |
-| 1:59–2:06 | Hướng dẫn tái hiện từ repo |
+| 1:59–2:13 | Đối soát 20 XLM trên dashboard, lọc theo trạng thái và giới thiệu CSV |
+| 2:13–2:20 | Hướng dẫn tái hiện từ repo |
 
 ## Kịch bản dự phòng nếu quay lại liên tục
 

@@ -2,7 +2,7 @@
 
 ## Short pitch
 
-Workshop organizers can reserve travel funds for an attendee and recover unused XLM after a deadline. Both parties can verify the outcome from one public receipt.
+Workshop organizers can reserve travel funds for an attendee and recover unused XLM after a deadline. Both parties can verify the outcome from one public receipt. Organizers can reconcile multiple stipends, filter funds eligible for recovery and export transaction records.
 
 ## Why Stellar
 
@@ -10,7 +10,7 @@ A Stellar Claimable Balance holds each stipend with two complementary time predi
 
 ## Try it
 
-Open the app and select Claimed or Reclaimed. Each example opens a real Stellar Testnet receipt without requiring a wallet. Compare the two signing accounts, deadline and transaction links. For a fresh run, follow the [setup guide](README.md#how-to-run) or run `npm run demo:testnet` after installing dependencies.
+Open Dashboard to see both video transactions and compare the 10 XLM claimed with the 10 XLM recovered. Select Claimed or Reclaimed, then open the matching row. Each example opens a real Stellar Testnet receipt without requiring a wallet. Compare the two signing accounts, deadline and transaction links. For a fresh run, follow the [setup guide](README.md#how-to-run) or run `npm run demo:testnet` after installing dependencies.
 
 - [Attendee claim](https://horizon-testnet.stellar.org/claimable_balances/000000000b3c1e5780941a41a3a8f0e88bca8c51c9ddf341fe86791f196c3da2731ff0f2/operations)
 - [Organizer recovery](https://horizon-testnet.stellar.org/claimable_balances/000000000317ec27cccce279e96cc93df0fde5ffd965dbcf91d489857087186ee6a9d4a0/operations)

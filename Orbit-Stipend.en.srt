@@ -68,4 +68,12 @@ The organizer recovered 10 XLM. The receipt links to the final transaction.
 
 18
 00:01:59,000 --> 00:02:06,000
+The dashboard verifies both receipts. Of 20 XLM reserved, 10 went to the attendee and 10 returned.
+
+19
+00:02:06,000 --> 00:02:13,000
+Select a total to filter the list. Export the matching receipts and transaction hashes as CSV.
+
+20
+00:02:13,000 --> 00:02:20,000
 Run npm ci and npm run dev to inspect the receipts. Run npm run demo:testnet to repeat both flows.

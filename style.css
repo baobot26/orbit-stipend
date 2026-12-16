@@ -473,3 +473,253 @@ footer {
     font-size: 12px;
   }
 }
+#fundLink {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 750;
+  margin-right: 20px;
+}
+main.overview {
+  display: block;
+  padding-inline: 0;
+}
+.overview aside {
+  display: none;
+}
+.overview section {
+  padding: clamp(18px, 3vw, 38px);
+}
+.fund-head,
+.tools,
+#cards,
+#entries a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.fund-head,
+.tools {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.fund-head h2 {
+  margin-bottom: 8px;
+}
+.new,
+#searchFund button[type="submit"] {
+  background: var(--ink);
+  color: white;
+  padding: 12px 18px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 750;
+}
+#owner {
+  font: 14px var(--mono);
+  flex: 1;
+  min-width: 240px;
+}
+.secondary {
+  margin: 12px 0;
+  font-size: 14px;
+}
+.secondary a {
+  margin-right: auto;
+}
+#source {
+  color: #49586e;
+}
+#coverage {
+  font-size: 13px;
+  color: #586176;
+}
+#coverage.warning {
+  color: #813905;
+  background: #fff0d4;
+  padding: 12px;
+  border-radius: 10px;
+}
+#cards {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 22px 0;
+}
+#cards button {
+  text-align: left;
+  font-size: 14px;
+  min-width: 0;
+  padding: 16px;
+  color: #48556c;
+}
+#cards strong {
+  display: block;
+  font-size: clamp(20px, 2.4vw, 32px);
+  line-height: 1.3;
+  letter-spacing: -0.04em;
+  margin: 8px 0 2px;
+}
+#cards span:last-child {
+  font: 12px var(--mono);
+}
+#cards [aria-pressed="true"] {
+  background: #1c2641;
+  color: white;
+  border-color: #1c2641;
+}
+#cards [aria-pressed="true"] strong {
+  color: var(--mint);
+}
+#entries a {
+  display: grid;
+  grid-template-columns: 1.2fr 1.4fr 1fr 1.15fr 0.7fr;
+  padding: 17px 10px;
+  border-top: 1px solid #dcdfe6;
+  color: var(--ink);
+  font-size: 14px;
+}
+#entries a:hover {
+  background: #f0f2f6;
+  text-decoration: none;
+}
+#entries small {
+  display: block;
+  font-size: 12px;
+}
+#entries strong,
+#entries span:nth-child(2) {
+  font: 13px var(--mono);
+}
+#entries a > span:last-child {
+  color: #224985;
+  text-align: right;
+  font-weight: 750;
+}
+.badge {
+  background: #e4eaf8;
+  color: #2d4782;
+  font-size: 13px;
+  justify-self: start;
+  border-radius: 20px;
+  padding: 6px 10px;
+  font-weight: 750;
+}
+[data-state="Ready to reclaim"] .badge {
+  color: #823810;
+  background: #ffe1c7;
+}
+[data-state="Claimed"] .badge {
+  color: #155b42;
+  background: #d8f3e7;
+}
+[data-state="Reclaimed"] .badge {
+  color: #464c60;
+  background: #e9e9ed;
+}
+#more {
+  margin-top: 20px;
+}
+@media (max-width: 940px) {
+  #cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  #cards button {
+    padding: 10px;
+    font-size: 13px;
+  }
+  #cards button:first-child {
+    grid-column: 1/-1;
+  }
+  #cards strong {
+    display: inline-block;
+    margin: 0 6px 0 0;
+  }
+  #cards span:first-child {
+    display: block;
+  }
+  #entries a {
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    padding-inline: 0;
+  }
+  #entries span:nth-child(2) {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  #entries b {
+    text-align: right;
+  }
+  #owner {
+    min-width: 100%;
+  }
+  #fundLink {
+    margin: 0;
+    font-size: 14px;
+  }
+}
+@media (max-width: 460px) {
+  .brand {
+    font-size: 17px;
+    gap: 6px;
+  }
+  .brand svg {
+    width: 28px;
+  }
+  .network {
+    order: 3;
+  }
+  header button {
+    order: 4;
+    width: auto;
+    max-width: 62%;
+    margin-left: auto;
+    font-size: 12px;
+  }
+  #fundLink {
+    margin-left: 12px;
+  }
+  header {
+    justify-content: space-between;
+  }
+  .brand {
+    margin-right: 0;
+  }
+  header .network {
+    width: 38%;
+  }
+  #searchFund button {
+    padding-inline: 10px;
+  }
+}
+#entries p {
+  color: #535f78;
+  font-size: 15px;
+}
+#cards [data-group="Ready to reclaim"][aria-pressed="false"] {
+  background: #fff4e9;
+  border-color: #f0c49e;
+  color: #833e19;
+}
+#cards [data-group="Claimed"][aria-pressed="false"] {
+  background: #ecf9f3;
+  border-color: #aad9ca;
+  color: #185543;
+}
+#cards button:hover {
+  box-shadow: 0 0 0 2px #426299;
+}
+@media (max-width: 460px) {
+  #fund .tools.secondary {
+    font-size: 12px;
+    gap: 6px;
+  }
+  #reloadFund {
+    padding: 8px;
+  }
+  .fund-head h2 {
+    font-size: 25px;
+  }
+  .fund-head {
+    gap: 4px;
+  }
+}
