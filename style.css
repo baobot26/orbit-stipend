@@ -723,3 +723,114 @@ main.overview {
     gap: 4px;
   }
 }
+.single-head,
+.import-grid,
+#batchRows > div,
+#receipts > div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+}
+.single-head a,
+#batch a {
+  font-weight: 750;
+  font-size: 14px;
+}
+.single-head a {
+  margin-bottom: 12px;
+}
+.import-grid {
+  align-items: flex-start;
+  gap: 24px;
+}
+.import-grid > div {
+  flex: 1;
+  min-width: 0;
+}
+#batch label {
+  justify-content: space-between;
+}
+#batch textarea,
+#batchRows span,
+#receipts span,
+#batchTx {
+  font: 14px/1.6 var(--mono);
+}
+#batch textarea {
+  width: 100%;
+  resize: vertical;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #cdd3dd;
+}
+#csvFile {
+  font-size: 14px;
+}
+#csvFile::file-selector-button {
+  border: 0;
+  background: #e1ecfc;
+  color: #204276;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-right: 10px;
+}
+#batch .tools {
+  margin-top: 18px;
+}
+.new:hover {
+  background: #293653;
+  color: white;
+}
+#batchRows,
+#receipts {
+  margin-top: 16px;
+  max-height: 44vh;
+  overflow: auto;
+}
+#batchRows > div,
+#receipts > div {
+  padding: 14px 4px;
+  border-bottom: 1px solid #ddd;
+}
+#batchRows span,
+#receipts span {
+  flex: 1;
+  min-width: 0;
+}
+#batchTotal {
+  margin-top: 14px;
+  padding: 16px;
+  background: #d8f3e7;
+  color: #144b3a;
+  border-radius: 10px;
+  font-weight: 800;
+}
+#batchStatus {
+  margin-bottom: 6px;
+}
+@media (max-width: 760px) {
+  .import-grid,
+  .single-head {
+    display: block;
+  }
+  .single-head h2 {
+    margin-bottom: 6px;
+  }
+  #batchRows > div,
+  #receipts > div {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  #batchRows span,
+  #receipts span {
+    flex-basis: 100%;
+    font-size: 12px;
+  }
+  #batch .tools button {
+    width: 100%;
+  }
+  #batch label {
+    flex-wrap: wrap;
+  }
+}

@@ -76,4 +76,20 @@ Select a total to filter the list. Export the matching receipts and transaction 
 
 20
 00:02:13,000 --> 00:02:20,000
+For a larger workshop, paste or upload up to 50 public addresses and XLM amounts. Set one deadline.
+
+21
+00:02:20,000 --> 00:02:27,000
+A second organizer reviews 17.5 XLM for two attendees. One signature creates both balances atomically.
+
+22
+00:02:27,000 --> 00:02:34,000
+Both reservations share a transaction hash. Download a separate receipt link for each attendee.
+
+23
+00:02:34,000 --> 00:02:41,000
+One attendee collected 10 XLM. After the deadline, the organizer recovered the other 7.5 XLM.
+
+24
+00:02:41,000 --> 00:02:48,000
 Run npm ci and npm run dev to inspect the receipts. Run npm run demo:testnet to repeat both flows.

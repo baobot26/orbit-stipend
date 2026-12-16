@@ -4,9 +4,9 @@ A workshop organizer can reserve **10 testnet XLM** for an attendee's travel and
 
 ## Watch and verify
 
-[Watch the 2:20 demo](Orbit-Stipend.mp4) · [English captions](Orbit-Stipend.en.srt) · [Transaction evidence](evidence/video-testnet.json)
+[Watch the 2:48 demo](Orbit-Stipend.mp4) · [English captions](Orbit-Stipend.en.srt) · [Single stipends](evidence/video-testnet.json) · [CSV batch](evidence/batch-testnet.json)
 
-The video combines screenshots from the app and Varial 5.54.0 on 16 December 2026. Captions are embedded. Ledger waits are shortened. The two sample links in the app open the balances shown in the video. Compare the signer and deadline against the transaction times.
+The video combines screenshots from the app and Varial 5.54.0 on 16 December 2026. Captions are embedded. Ledger waits are shortened. The home page links to the first two balances. The CSV screen links to the second organizer’s batch. Compare the signer and deadline against the transaction times.
 
 ## How to run
 
@@ -19,6 +19,16 @@ npm run dev
 
 Open the local URL printed by Vite (usually http://localhost:5173). Choose **Claimed** or **Reclaimed** to fetch real receipts from [Horizon Testnet](https://horizon-testnet.stellar.org). No account, API key, backend or environment settings required for reading.
 
+### Create stipends from CSV
+
+1. Select **Import CSV** on the home page or dashboard. **View demo batch** opens the two testnet receipts from the video without a wallet.
+2. Download [the sample CSV](public/stipends.csv) or paste UTF-8 text with the header `attendee,xlm`. Replace the two sample addresses with public keys of funded Testnet accounts you can use for the demo. Never paste secret keys. The two sample wallets were created for testing and may no longer be accessible.
+3. Enter one shared deadline in local time. Review the UTC conversion, every recipient and the total before signing. Use one unique G address per row and a positive decimal amount with up to seven decimal places. Files must be at most 64 KiB. A batch accepts 1–50 rows. Plain and individually quoted fields are supported. Use a period for decimals and a comma between fields.
+4. Connect Varial on Testnet. Orbit checks recipient accounts before requesting a signature. Keep additional XLM available for fees and reserves. Every row becomes a separate Claimable Balance operation in one atomic transaction. A failed operation prevents all reservations in that transaction. Network fees may still apply.
+5. Download the receipt CSV and give each attendee their own link. Localhost links work only on the same machine. The hash is shared, while each row has a distinct balance ID. Claim and recovery remain independent. If confirmation is uncertain, check the hash before retrying. Importing the same file again can create another payment.
+
+CSV parsing happens locally. Public keys are sent to Horizon to check accounts. All recipients in one batch are publicly associated with the same transaction. Dashboard exports and receipt downloads have extra columns and are intentionally rejected as input.
+
 ### Manage a workshop fund
 
 Open **Dashboard**. Without a connected wallet the dashboard shows the video organizer. Look for **20 XLM** reserved across two receipts, **10 claimed** and **10 reclaimed**. Use **My wallet** to check your own account or paste another organizer's public G address and select **Load fund**. Share the dashboard URL to give someone a read-only view. Anyone with the address can view this public history.
@@ -26,7 +36,7 @@ Open **Dashboard**. Without a connected wallet the dashboard shows the video org
 - Select any total to filter. **Total reserved** is cumulative and includes settled stipends. **Awaiting claim** plus **Recoverable** is the outstanding amount. Totals exclude network fees and reserves.
 - After the deadline, refresh, select **Recoverable**, and open a row. Check the receipt and sign as the organizer to reclaim it. Each recovery needs its own wallet approval. Return via **Dashboard** to recheck the fund.
 - **Export CSV** saves the filtered rows, including full public addresses, UTC deadlines and transaction hashes. Values are summed in integer stroops and exported with seven decimal places.
-- The dashboard scans the latest 50 account operations and can load older pages. It recognizes single-operation native XLM reservations matching Orbit's two time conditions, including compatible balances created elsewhere. Each row is checked against its own balance history. A warning indicates partial coverage or excluded lookups. Horizon retention and Testnet resets limit the available history. Refresh to update the snapshot.
+- The dashboard scans the latest 50 account operations and can load older pages. It recognizes single and batched native XLM reservations with unique recipients matching Orbit's two time conditions, including compatible balances created elsewhere. Each row is checked against its own balance history. A warning indicates partial coverage or excluded lookups. Horizon retention and Testnet resets limit the available history. Refresh to update the snapshot.
 
 ### Reproduce with no extension
 
@@ -34,7 +44,7 @@ Open **Dashboard**. Without a connected wallet the dashboard shows the video org
 npm run demo:testnet
 ```
 
-Allow a couple of minutes. The CLI funds two fresh in-memory keypairs with Friendbot, runs seven transactions, checks the three expected failures, fetches transaction records by hash and saves public data under `runs/<timestamp>/`. Open the app with `/#<balanceId>` to inspect either result. Keys disappear at exit. If Friendbot is rate limited, retry later. Testnet resets or Horizon history pruning may invalidate old links.
+This CLI exercises individual stipends. Allow a couple of minutes. The CLI funds two fresh in-memory keypairs with Friendbot, runs seven transactions, checks the three expected failures, fetches transaction records by hash and saves public data under `runs/<timestamp>/`. Open the app with `/#<balanceId>` to inspect either result. Keys disappear at exit. If Friendbot is rate limited, retry later. Testnet resets or Horizon history pruning may invalidate old links.
 
 ### Use Freighter
 

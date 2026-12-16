@@ -126,7 +126,10 @@
       <section>
         <form id="form">
           <div class="tag">ORGANIZER</div>
-          <h2>Create a stipend</h2>
+          <div class="single-head">
+            <h2>Create a stipend</h2>
+            <a href="#batch">Import CSV ↗</a>
+          </div>
           <label for="recipient">Attendee address</label
           ><input
             id="recipient"
@@ -179,7 +182,10 @@
               <div class="tag">WORKSHOP TRAVEL FUND</div>
               <h2>Stipend dashboard</h2>
             </div>
-            <a class="new" href="#">+ New stipend</a>
+            <div class="tools">
+              <a class="new" href="#batch">Import CSV</a
+              ><a class="new" href="#">+ New stipend</a>
+            </div>
           </div>
           <form id="searchFund">
             <label for="owner">Organizer public address</label>
@@ -209,6 +215,76 @@
             <div id="entries"></div>
           </div>
           <button id="more" hidden>Load older operations</button>
+        </div>
+        <div id="batch" hidden>
+          <div class="fund-head">
+            <div>
+              <div class="tag">ORGANIZER · STELLAR TESTNET</div>
+              <h2>Batch stipends</h2>
+            </div>
+            <div class="tools">
+              <a
+                id="sampleBatch"
+                href="#batch/c5f2db410ed692575606155df888ebc61e4112267768669711fa85fecd5a07b0"
+                >View demo batch ↗</a
+              ><a href="#">← Single stipend</a>
+            </div>
+          </div>
+          <form id="csvForm">
+            <div class="import-grid">
+              <div>
+                <label for="csvFile"
+                  >Attendee list
+                  <a id="template" href="/stipends.csv" download
+                    >Download sample ↓</a
+                  ></label
+                >
+                <input id="csvFile" type="file" accept=".csv,text/csv" />
+                <small
+                  >Use public Testnet addresses only. Up to 50 unique attendees.
+                  The sample uses demo accounts.</small
+                >
+              </div>
+              <div>
+                <label for="batchEnd"
+                  >Shared deadline <small>Local time</small></label
+                >
+                <input id="batchEnd" type="datetime-local" required />
+                <small id="batchUTC"></small>
+              </div>
+            </div>
+            <label for="csvText">Paste CSV or edit the file contents</label>
+            <textarea
+              id="csvText"
+              required
+              spellcheck="false"
+              placeholder="attendee,xlm&#10;G…,10&#10;G…,7.5"
+              rows="5"
+            ></textarea>
+            <div class="tools">
+              <small>One signature. All rows succeed or fail together.</small
+              ><button class="new" id="previewBatch">Review batch →</button>
+            </div>
+          </form>
+          <div id="review" hidden>
+            <div id="batchTotal"></div>
+            <div id="batchRows"></div>
+            <div class="tools">
+              <button id="editBatch">← Edit CSV</button
+              ><button id="signBatch" class="new">Sign batch</button>
+            </div>
+          </div>
+          <div id="completedBatch" hidden>
+            <h3 id="batchStatus" aria-live="polite"></h3>
+            <a id="batchTx" target="_blank" rel="noreferrer"></a>
+            <div id="receipts"></div>
+            <div class="tools">
+              <button id="checkBatch">Refresh</button
+              ><button id="saveBatch">Download receipts ↓</button
+              ><a id="batchFund">Open dashboard →</a
+              ><a href="#batch">New batch</a>
+            </div>
+          </div>
         </div>
         <div id="message" role="status"></div>
         <a id="pending" hidden target="_blank" rel="noreferrer"

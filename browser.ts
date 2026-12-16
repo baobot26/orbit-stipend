@@ -43,6 +43,36 @@ try {
   await page.click("#entries a");
   await check("Claimed");
   await page.click(".brand");
+  await page.click('#form a[href="#batch"]');
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.setInputFiles("#csvFile", "public/stipends.csv");
+  await expect(page.locator("#csvText")).toHaveValue(/7\.5/);
+  await page.click("#previewBatch");
+  await expect(page.locator("#batchTotal")).toContainText("17.5 XLM");
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
+  await page.click("#editBatch");
+  const source = await page.inputValue("#csvText");
+  await page.fill("#csvText", source.trim() + "\n" + source.split("\n")[1]);
+  await page.click("#previewBatch");
+  await expect(message).toContainText("duplicate");
+  await page.click("#sampleBatch");
+  await expect(page.locator("#receipts a")).toHaveCount(2, { timeout: 20000 });
+  await page.reload();
+  await expect(page.locator("#batchStatus")).toContainText(
+    "2 reservations confirmed",
+    { timeout: 20000 },
+  );
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
+  await page.click(".brand");
+  await page.setViewportSize({ width: 1280, height: 720 });
   await page.click('[data-min="3"]');
   await expect(page.locator('[data-min="3"]')).toHaveAttribute(
     "aria-pressed",

@@ -46,3 +46,7 @@ In a separate temporary Chromium profile, the official [Varial 5.54.0 extension]
 ## Video run · 16 December 2026
 
 [Four transactions from the film](video-testnet.json) were signed by two fresh Varial addresses on Testnet. The first stipend expired at 06:31:00 UTC and was reclaimed at 06:31:19. The second was claimed at 06:29:49 before its 07:30 deadline. The app's sample links point to these two balances.
+
+## CSV batch · 16 December 2026
+
+[Batch evidence](batch-testnet.json) covers a separate organizer using Varial 5.54.0. The creation transaction contains two native XLM operations. Use the balance IDs to distinguish the two receipts. The first attendee claimed 10 XLM. The second balance returned 7.5 XLM to the organizer after the shared deadline.

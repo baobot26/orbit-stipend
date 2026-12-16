@@ -1,3 +1,4 @@
+import { initBatch } from "./batch-ui.ts";
 import { dashboard } from "./dashboard.ts";
 import { demoOwner } from "./fund.ts";
 import { address, sign, hex } from "./wallet.ts";
@@ -58,7 +59,7 @@ async function run(work: () => Promise<void>) {
   if (busy) return;
   busy = true;
   document
-    .querySelectorAll("button,input")
+    .querySelectorAll("button,input,textarea")
     .forEach((x) => x.setAttribute("disabled", ""));
   message.textContent = "Checking…";
   const start = id();
@@ -70,7 +71,7 @@ async function run(work: () => Promise<void>) {
   } finally {
     busy = false;
     document
-      .querySelectorAll("button,input")
+      .querySelectorAll("button,input,textarea")
       .forEach((x) => x.removeAttribute("disabled"));
     if (start !== id()) void run(render);
   }
@@ -94,6 +95,7 @@ el("connect").onclick = () =>
     }
   });
 const loadDashboard = dashboard(run, wallet);
+const loadBatch = initBatch(run, wallet, send);
 async function render() {
   const balance = id();
   for (const a of document.querySelectorAll<HTMLAnchorElement>("nav a")) {
@@ -109,8 +111,15 @@ async function render() {
   const details = el("details");
   details.replaceChildren();
   const show = balance === "dashboard" || balance.startsWith("dashboard/");
-  document.querySelector("main")!.classList.toggle("overview", show);
+  const batch = balance === "batch" || balance.startsWith("batch/");
+  el("batch").hidden = !batch;
+  document.querySelector("main")!.classList.toggle("overview", show || batch);
   el("fund").hidden = !show;
+  if (batch) {
+    article.hidden = true;
+    await loadBatch(balance);
+    return;
+  }
   if (show) {
     article.hidden = true;
     const key = balance.split("/")[1] || connected || demoOwner;
@@ -199,6 +208,8 @@ async function send(tx: Awaited<ReturnType<typeof build>>, balance: string) {
   message.textContent = "Review the transaction in Varial (Freighter).";
   const signed = await sign(tx);
   const hash = hex(tx);
+  if (balance.startsWith("batch/") && location.hash !== "#batch")
+    throw Error("Page changed. Batch not submitted.");
   pending.href = horizon + "/transactions/" + hash;
   pending.textContent = "Check submission on Horizon ↗ " + hash;
   pending.hidden = false;

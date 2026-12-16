@@ -1,4 +1,4 @@
-﻿import {
+import {
   Account,
   Asset,
   Claimant,
@@ -63,14 +63,16 @@ export const claim = (balanceId: string) =>
   Operation.claimClaimableBalance({ balanceId });
 export async function build(
   address: string,
-  op: ReturnType<typeof claim>,
+  op: ReturnType<typeof claim> | ReturnType<typeof claim>[],
   until?: number,
 ) {
   const account = await read("/accounts/" + address);
   const tx = new TransactionBuilder(new Account(address, account.sequence), {
     networkPassphrase: network,
     fee: "1000",
-  }).addOperation(op);
+  });
+  for (const operation of Array.isArray(op) ? op : [op])
+    tx.addOperation(operation);
   return (
     until
       ? tx.setTimebounds(

@@ -139,3 +139,123 @@ test("partial history, duplicate entries and unavailable receipts", async (t) =>
   assert.equal(all.missing, 1);
   await assert.rejects(loadFund("invalid", 1));
 });
+import { parseBatch, prepare, batchReceipts } from "./batch.ts";
+import { Keypair } from "@stellar/stellar-sdk";
+const examples = readFileSync("public/stipends.csv", "utf8");
+test("CSV input accepts BOM, quoted fields and exact fractions", () => {
+  const parsed = parseBatch(
+    '\uFEFF"attendee","xlm"\r\n"' +
+      recipient +
+      '","0.0000001"\r\n\r\n' +
+      owner +
+      ",12.3000000",
+  );
+  assert.equal(parsed.total, "12.3000001");
+  assert.equal(parsed.rows[1].line, 4);
+  assert.equal(parseBatch(examples).total, "17.5");
+});
+test("reject the whole file on bad headers, row errors, duplicates and overflow", () => {
+  for (const text of [
+    "",
+    "attendee,xlm",
+    "name,xlm\n" + recipient + ",1",
+    "attendee,xlm\nwrong,1",
+  ])
+    assert.throws(() => parseBatch(text));
+  for (const value of [
+    "-1",
+    "0",
+    "1e2",
+    "1.00000001",
+    "922337203685.4775808",
+    "1,2",
+    "=2+1",
+    "",
+  ])
+    assert.throws(
+      () => parseBatch("attendee,xlm\n" + recipient + "," + value),
+      /Row 2/,
+    );
+  assert.throws(
+    () => parseBatch("attendee,xlm\n" + recipient + ",2\n" + recipient + ",1"),
+    /Row 3: duplicate/,
+  );
+  assert.throws(
+    () =>
+      parseBatch(
+        "attendee,xlm\n" +
+          Array.from(
+            { length: 51 },
+            () => Keypair.random().publicKey() + ",1",
+          ).join("\n"),
+      ),
+    /50/,
+  );
+});
+test("one envelope gives each attendee a unique receipt, including the second operation", async (t) => {
+  const { rows } = parseBatch(examples);
+  t.mock.method(globalThis, "fetch", async (url: string) =>
+    Response.json(
+      url.includes("/ledgers")
+        ? {
+            _embedded: {
+              records: [
+                {
+                  closed_at: new Date(
+                    Math.floor(Date.now() / 1000) * 1000,
+                  ).toISOString(),
+                },
+              ],
+            },
+          }
+        : { sequence: "12" },
+    ),
+  );
+  const deadline = Math.floor(Date.now() / 1000) + 600;
+  const tx = await prepare(owner, rows, deadline);
+  const envelope = tx.toXDR();
+  const result = batchReceipts(envelope);
+  assert.equal(result.rows.length, 2);
+  assert.notEqual(result.rows[0].id, result.rows[1].id);
+  assert.equal(tx.fee, "2000");
+  for (const [index, row] of rows.entries()) {
+    const op = structuredClone(ops[0]);
+    op.claimants[0].destination = row.recipient;
+    op.transaction = { envelope_xdr: envelope, operation_count: 2 };
+    assert.equal(candidate(op, owner), tx.getClaimableBalanceId(index));
+    assert.equal(result.rows[index].recipient, row.recipient);
+  }
+  await assert.rejects(prepare(rows[0].recipient, rows, deadline), /organizer/);
+  await assert.rejects(prepare(owner, rows, 1), /later deadline/);
+});
+test("unfunded recipients block signing with the CSV line number", async (t) => {
+  t.mock.method(
+    globalThis,
+    "fetch",
+    async () => new Response(null, { status: 404 }),
+  );
+  await assert.rejects(prepare(owner, parseBatch(examples).rows, end), /Row 2/);
+});
+test("maximum CSV size creates 50 separate receipts in a single unsigned transaction", async (t) => {
+  const input =
+    "attendee,xlm\n" +
+    Array.from(
+      { length: 50 },
+      () => Keypair.random().publicKey() + ",0.0000001",
+    ).join("\n");
+  const { rows, total } = parseBatch(input);
+  assert.equal(total, "0.000005");
+  t.mock.method(globalThis, "fetch", async (url: string) =>
+    Response.json(
+      url.includes("/ledgers")
+        ? { _embedded: { records: [{ closed_at: ops[0].created_at }] } }
+        : { sequence: "123" },
+    ),
+  );
+  const tx = await prepare(owner, rows, Math.floor(Date.now() / 1000) + 3600);
+  assert.equal(tx.operations.length, 50);
+  assert.equal(
+    new Set(batchReceipts(tx.toXDR()).rows.map((r) => r.id)).size,
+    50,
+  );
+});

@@ -31,7 +31,7 @@ export function totals(rows: Row[]) {
   return sums;
 }
 
-// Only index the single-operation native XLM format emitted by Orbit.
+// Orbit batches have one operation per distinct recipient, in CSV order.
 export function candidate(op: Entry, owner: string) {
   if (
     !op.transaction_successful ||
@@ -51,10 +51,20 @@ export function candidate(op: Entry, owner: string) {
   )
     return;
   if (!op.transaction) throw Error("Missing creation transaction");
-  if (op.transaction.operation_count !== 1) return;
   const tx = new Transaction(op.transaction.envelope_xdr, network);
-  if (tx.source !== owner || tx.operations.length !== 1) return;
-  return tx.getClaimableBalanceId(0);
+  if (
+    tx.source !== owner ||
+    tx.operations.length !== op.transaction.operation_count
+  )
+    return;
+  const indices = tx.operations.flatMap((operation, i) =>
+    operation.type === "createClaimableBalance" &&
+    operation.claimants[0]?.destination === recipient.destination
+      ? [i]
+      : [],
+  );
+  if (indices.length !== 1) throw Error("Ambiguous recipient");
+  return tx.getClaimableBalanceId(indices[0]);
 }
 
 export async function loadFund(owner: string, pages: number) {

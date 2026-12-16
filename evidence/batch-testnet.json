@@ -1,0 +1,34 @@
+{
+  "network": "Stellar Testnet",
+  "wallet": "Varial 5.54.0",
+  "organizer": "GAPHHSEYJ4SFGX3F7B2OHRO4NM3GJFVZI7T5G6RLP7FV65JGTLPV7WR7",
+  "hash": "c5f2db410ed692575606155df888ebc61e4112267768669711fa85fecd5a07b0",
+  "link": "https://horizon-testnet.stellar.org/transactions/c5f2db410ed692575606155df888ebc61e4112267768669711fa85fecd5a07b0",
+  "created": "2026-12-16T07:31:29Z",
+  "ledger": 6276527,
+  "deadline": "2026-12-16T07:34:00.000Z",
+  "receipts": [
+    {
+      "id": "00000000f509232edd4c5338ccb71febf42fde99a52a708bc42dc030f74ae0f4eb2bc215",
+      "url": "https://horizon-testnet.stellar.org/claimable_balances/00000000f509232edd4c5338ccb71febf42fde99a52a708bc42dc030f74ae0f4eb2bc215/operations",
+      "attendee": "GDBL375GE4RSPKL4OEMM4IGKQEPHQJNTM2Z47YNLYMPECSULBL7HPSU5",
+      "xlm": "10.0000000",
+      "status": "Claimed",
+      "settlement": "https://horizon-testnet.stellar.org/transactions/2b6449f91ec6ce5bf337439bf83c8135d926b8102d75ddcee69551debc3031a1",
+      "signer": "GDBL375GE4RSPKL4OEMM4IGKQEPHQJNTM2Z47YNLYMPECSULBL7HPSU5",
+      "time": "2026-12-16T07:31:49Z",
+      "ledger": 6276531
+    },
+    {
+      "id": "0000000058f760f627da3190cebca135678c4f74cfc593f4446f3e3b7343901765ee0440",
+      "url": "https://horizon-testnet.stellar.org/claimable_balances/0000000058f760f627da3190cebca135678c4f74cfc593f4446f3e3b7343901765ee0440/operations",
+      "attendee": "GBA2JR57AT5ZTPXHXBKFJT6SLHL435QAW6FQJUSDTZHTDIX3BSPOEJPS",
+      "xlm": "7.5000000",
+      "status": "Reclaimed",
+      "settlement": "https://horizon-testnet.stellar.org/transactions/6fd99753c67269937fe4b162e36402312d07b9d9b5ded88c73494a30723cdcb9",
+      "signer": "GAPHHSEYJ4SFGX3F7B2OHRO4NM3GJFVZI7T5G6RLP7FV65JGTLPV7WR7",
+      "time": "2026-12-16T07:34:19Z",
+      "ledger": 6276561
+    }
+  ]
+}
