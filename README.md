@@ -1,18 +1,30 @@
 # Orbit Stipend
 
-A workshop organizer can reserve **10 testnet XLM** for an attendee's travel and recover unused funds after a deadline. Both parties use one public receipt. Anyone can verify who collected the money without connecting a wallet.
+[**Open app**](https://baobot26.github.io/orbit-stipend/) · [Watch the 2:48 demo](https://baobot26.github.io/orbit-stipend/demo.html) · [Dashboard](https://baobot26.github.io/orbit-stipend/#dashboard) · [CSV batch](https://baobot26.github.io/orbit-stipend/#batch/c5f2db410ed692575606155df888ebc61e4112267768669711fa85fecd5a07b0) · [MIT](LICENSE)
+
+Reserve workshop travel grants in a single Stellar Testnet transaction. Each attendee gets an individual receipt and a deadline. Organizers can recover unclaimed XLM and export settlement records.
+
+![Orbit Stipend on Stellar Testnet](.github/overview.png)
+
+## Verify in under a minute
+
+1. Open the **Dashboard** above without a wallet. Of 20 XLM reserved, 10 were claimed and 10 recovered.
+2. Open **CSV batch**. Two receipts share [one creation transaction](https://horizon-testnet.stellar.org/transactions/c5f2db410ed692575606155df888ebc61e4112267768669711fa85fecd5a07b0). The attendee claimed 10 XLM and the organizer recovered 7.5 XLM.
+3. Select a receipt and follow the transaction links to Horizon to verify the signer and time.
 
 ## Watch and verify
 
-[Watch the 2:48 demo](Orbit-Stipend.mp4) · [English captions](Orbit-Stipend.en.srt) · [Single stipends](evidence/video-testnet.json) · [CSV batch](evidence/batch-testnet.json)
+[Download MP4](Orbit-Stipend.mp4) · [English captions](Orbit-Stipend.en.srt) · [Single stipends](evidence/video-testnet.json) · [CSV batch](evidence/batch-testnet.json)
 
 The video combines screenshots from the app and Varial 5.54.0 on 16 December 2026. Captions are embedded. Ledger waits are shortened. The home page links to the first two balances. The CSV screen links to the second organizer’s batch. Compare the signer and deadline against the transaction times.
 
 ## How to run
 
-Tested on Windows PowerShell with Node.js 22.23.4 and npm 10.9.9. From a clean checkout, in the directory containing package-lock.json, run
+Tested on Windows PowerShell with Node.js 22.23.4 and npm 10.9.9. To start from a clean checkout, run
 
 ```powershell
+git clone https://github.com/baobot26/orbit-stipend.git
+cd orbit-stipend
 npm ci
 npm run dev
 ```
@@ -64,7 +76,7 @@ Both stipends used 10 XLM on Stellar Testnet. Open [the evidence index](evidence
 
 ## How settlement works
 
-Stellar's native [Claimable Balances](https://developers.stellar.org/docs/build/guides/transactions/claimable-balances) enforce two complementary predicates. The attendee can claim when ledger close time is strictly before the deadline. The organizer can claim from that second onward. Recovery requires a signature. No custom contract or automatic refund. The URL fragment contains only a balance ID. Public accounts, amounts and activity are visible to anyone.
+Stellar's native [Claimable Balances](https://developers.stellar.org/docs/build/guides/transactions/claimable-balances) enforce two complementary predicates. The attendee can claim when ledger close time is strictly before the deadline. The organizer can claim from that second onward. Recovery requires a signature. No custom contract or automatic refund. An individual receipt URL contains only a public balance ID in its fragment. Public accounts, amounts and activity are visible to anyone.
 
 The app checks the network passphrase and signer, compares the signed transaction hash, and reconstructs completed receipts from successful operations after the balance disappears. Refresh to update eligibility. If submission is uncertain, check the displayed transaction link before trying again. A missing history leaves the receipt unverified.
 
@@ -72,5 +84,7 @@ The app checks the network passphrase and signer, compares the signed transactio
 
 - `npm test` checks boundary time, input validation and archived evidence offline. `npm run build` type-checks and builds static assets into `dist/`.
 - Optional live browser test with `npx playwright install chromium` then `npm run test:browser`. Set `CHROMIUM_PATH` to reuse a local Chromium executable. This test emulates Freighter messages with temporary keys and submits real Testnet transactions. A separate [live extension check](evidence/varial-testnet.json) on 15 December 2026 used Varial 5.54.0 (formerly Freighter) in isolated Chromium to sign both creation and settlement paths.
-- Testnet only, one stipend per receipt. No user interviews or hosted deployment yet. The workshop use case is a hypothesis.
+- Testnet only, one stipend per receipt. No user interviews yet. The workshop use case is a hypothesis.
+- GitHub Actions tests and builds the static app for GitHub Pages. No signing keys or funded accounts are needed for deployment.
+- Original source code is available under the [MIT License](LICENSE). Manrope and IBM Plex Mono retain their [font licenses](public/licenses). Third-party wallet interfaces shown in the demo belong to their respective owners.
 - [Original pre-event planning](PLANNING.md) · [Build plan](BUILD-PLAN.md) · [Submission checklist](SUBMISSION-CHECKLIST.md) · [Video outline](VIDEO-OUTLINE.md)

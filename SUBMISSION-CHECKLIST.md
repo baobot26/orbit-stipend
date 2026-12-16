@@ -27,11 +27,11 @@ Nguồn yêu cầu nộp bài và cách BTC kiểm tra. [Chi tiết sự kiện]
 
 | Mục | Giá trị |
 |---|---|
-| Repo công khai | Chưa công khai |
-| Commit mã đã kiểm tra | `71c0a00cb00924f2a23d728b2b93009a6eb04fab` (clone cục bộ) |
+| Repo công khai | [baobot26/orbit-stipend](https://github.com/baobot26/orbit-stipend) |
+| Commit mã đã kiểm tra | [Lịch sử main](https://github.com/baobot26/orbit-stipend/commits/main/) · Ghi SHA cuối khi nộp |
 | Link `How to run` | [README](README.md#how-to-run) |
-| Demo web nếu có | Chờ triển khai |
-| Video demo | [MP4 2:48](Orbit-Stipend.mp4) · Chờ đăng và thử quyền xem |
+| Demo web nếu có | [GitHub Pages](https://baobot26.github.io/orbit-stipend/) |
+| Video demo | [Xem video 2:48](https://baobot26.github.io/orbit-stipend/demo.html) |
 | BUIDL trên DoraHacks | Chờ nộp |
 
 Bảng dưới đây ghi lần thử CLI ngày 14/12. Khi nộp video, dùng các hash ngày 16/12 trong [bằng chứng video](evidence/video-testnet.json). Bằng chứng chi tiết cần có mạng `Stellar Testnet`, số XLM, địa chỉ ví công khai, hạn UTC, thời điểm đóng ledger của từng giao dịch, và số ledger. Kiểm tra hash qua `https://horizon-testnet.stellar.org/transactions/<hash>` hoặc explorer testnet.

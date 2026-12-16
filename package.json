@@ -5,7 +5,7 @@
   "scripts": {
     "test": "tsx --test test.ts",
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build --base=./ && node package-demo.mjs",
     "demo:testnet": "tsx demo.ts",
     "test:browser": "npm run build && tsx browser.ts"
   },
@@ -24,5 +24,11 @@
     "typescript": "^7.0.2",
     "vite": "^8.4.3"
   },
-  "private": true
+  "private": true,
+  "license": "MIT",
+  "homepage": "https://baobot26.github.io/orbit-stipend/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/baobot26/orbit-stipend.git"
+  }
 }

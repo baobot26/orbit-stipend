@@ -834,3 +834,6 @@ main.overview {
     flex-wrap: wrap;
   }
 }
+footer a {
+  color: var(--mint);
+}

@@ -1,5 +1,7 @@
 # Orbit Stipend
 
+[Live app](https://baobot26.github.io/orbit-stipend/) · [Demo video](https://baobot26.github.io/orbit-stipend/demo.html) · [Source code](https://github.com/baobot26/orbit-stipend) · [How to run](https://github.com/baobot26/orbit-stipend#how-to-run)
+
 ## Short pitch
 
 Workshop organizers can reserve travel funds for an attendee and recover unused XLM after a deadline. Both parties can verify the outcome from one public receipt. Organizers can import up to 50 attendees from CSV, reserve each stipend with one shared transaction, reconcile multiple stipends, filter funds eligible for recovery and export transaction records.
